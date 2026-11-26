@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="it" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chi sono | Daniela Tartarini – Consulente della Relazione Felina® SIUA | Feeling Felino</title>
+    <meta name="description" content="Scopri la storia di Daniela Tartarini, Consulente della Relazione Felina® diplomata SIUA. Approccio cognitivo-zooantropologico, formazione continua, attestati e video intervista.">
+    <link rel="canonical" href="https://www.feelingfelino.it/about/">
+    <link rel="icon" type="image/png" href="assets/logo-trasparente.png">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..600&family=Fredoka:wght@300..600&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <link href="https://assets.calendly.com/assets/external/widget.css" rel="stylesheet">
+    <script src="https://assets.calendly.com/assets/external/widget.js" type="text/javascript" async></script>
+    <link rel="stylesheet" href="assets/site.css?v=3">
+    <script src="assets/site.js?v=3" defer></script>
+</head>
+<body class="antialiased selection:bg-[#F28F4B] selection:text-white">
+
+    <div id="scroll-progress" class="fixed top-0 left-0 h-1 bg-[#F28F4B] z-[60] transition-all duration-100" style="width: 0%;"></div>
+    <div id="cursor-ring"></div>
+
+    <!-- Header -->
+    <header id="main-header" class="relative z-50 glass-header">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between lg:grid lg:grid-cols-[1fr_auto_1fr] lg:items-center lg:gap-8 xl:gap-12 h-20 lg:h-24">
+                <nav aria-label="Menu principale sinistra" class="hidden lg:flex items-center justify-end space-x-6 xl:space-x-7 text-sm font-medium tracking-wide text-[#232121] whitespace-nowrap">
+                    <a href="index.html" class="hover:text-black transition-colors py-2 relative group">Home<span class="absolute bottom-0 left-0 w-0 h-[3px] bg-black transition-all duration-300 group-hover:w-full"></span></a>
+                    <a href="chi-sono.html" aria-current="page" class="text-black font-semibold py-2 relative group">Chi sono<span class="absolute bottom-0 left-0 w-full h-[3px] bg-black"></span></a>
+                    <a href="percorsi.html" class="hover:text-black transition-colors py-2 relative group">Percorsi<span class="absolute bottom-0 left-0 w-0 h-[3px] bg-black transition-all duration-300 group-hover:w-full"></span></a>
+                </nav>
+
+                <a href="index.html" aria-label="Feeling Felino - Home" class="flex flex-col items-center justify-center group focus:outline-none py-1">
+                    <img src="assets/logo-trasparente.png" alt="Logo Feeling Felino" class="h-14 sm:h-16 lg:h-[74px] w-auto object-contain group-hover:scale-105 transition-transform duration-300">
+                    <img src="assets/logo-scritta.png" alt="" aria-hidden="true" class="h-6 sm:h-7 lg:h-8 -mt-2.5 sm:-mt-3 lg:-mt-3.5 w-auto object-contain">
+                    <span class="sr-only">Feeling Felino</span>
+                </a>
+
+                <nav aria-label="Menu principale destra" class="hidden lg:flex items-center justify-start space-x-5 xl:space-x-6 text-sm font-medium tracking-wide text-[#232121] whitespace-nowrap">
+                    <a href="guide.html" class="hover:text-black transition-colors py-2 relative group">Guide<span class="absolute bottom-0 left-0 w-0 h-[3px] bg-black transition-all duration-300 group-hover:w-full"></span></a>
+                    <a href="gift-card.html" class="hover:text-black transition-colors py-2 relative group">Gift Card<span class="absolute bottom-0 left-0 w-0 h-[3px] bg-black transition-all duration-300 group-hover:w-full"></span></a>
+                    <a href="blog.html" class="hover:text-black transition-colors py-2 relative group">Blog<span class="absolute bottom-0 left-0 w-0 h-[3px] bg-black transition-all duration-300 group-hover:w-full"></span></a>
+                    <a href="contatti.html" class="hover:text-black transition-colors py-2 relative group">Contatti<span class="absolute bottom-0 left-0 w-0 h-[3px] bg-black transition-all duration-300 group-hover:w-full"></span></a>
+                </nav>
+
+                <div class="flex items-center gap-2 lg:hidden">
+                    <button id="mobile-menu-btn" aria-label="Apri menu" class="p-2.5 rounded-xl bg-white/80 text-[#232121] hover:text-[#F28F4B] border border-[#D9B6BC]/40">
+                        <i class="ph-bold ph-list text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <div id="mobile-menu" class="hidden lg:hidden bg-white border-t-2 border-[#F28F4B] border-b border-[#D9B6BC]/40 px-6 pt-3 pb-6 space-y-3 shadow-xl">
+            <div class="grid grid-cols-2 gap-2 pt-2">
+                <a href="index.html" class="mobile-link px-4 py-3 rounded-xl bg-[#FEF7ED] text-[#232121] font-medium text-sm flex items-center gap-2"><i class="ph ph-house text-[#F28F4B]"></i> Home</a>
+                <a href="chi-sono.html" class="mobile-link px-4 py-3 rounded-xl bg-[#FFE9ED] text-[#232121] font-semibold text-sm flex items-center gap-2"><i class="ph-fill ph-user-circle text-[#F28F4B]"></i> Chi sono</a>
+                <a href="percorsi.html" class="mobile-link px-4 py-3 rounded-xl bg-[#FEF7ED] text-[#232121] font-medium text-sm flex items-center gap-2"><i class="ph ph-chats-circle text-[#F28F4B]"></i> Percorsi</a>
+                <a href="guide.html" class="mobile-link px-4 py-3 rounded-xl bg-[#FEF7ED] text-[#232121] font-medium text-sm flex items-center gap-2"><i class="ph ph-book-open-text text-[#F28F4B]"></i> Guide</a>
+                <a href="gift-card.html" class="mobile-link px-4 py-3 rounded-xl bg-[#FEF7ED] text-[#232121] font-medium text-sm flex items-center gap-2"><i class="ph ph-gift text-[#F28F4B]"></i> Gift Card</a>
+                <a href="blog.html" class="mobile-link px-4 py-3 rounded-xl bg-[#FEF7ED] text-[#232121] font-medium text-sm flex items-center gap-2"><i class="ph ph-article text-[#F28F4B]"></i> Blog</a>
+                <a href="contatti.html" class="mobile-link col-span-2 px-4 py-3 rounded-xl bg-[#FEF7ED] text-[#232121] font-medium text-sm flex items-center justify-center gap-2"><i class="ph ph-envelope-simple text-[#F28F4B]"></i> Contatti</a>
+            </div>
+            <a href="percorsi.html" class="mobile-link block w-full text-center bg-[#F28F4B] hover:bg-[#232121] text-white py-3.5 rounded-xl font-semibold text-sm shadow-sm transition-colors">
+                Prenota una Consulenza
+            </a>
+        </div>
+    </header>
+
+    <!-- Page Hero -->
+    <section class="hero-feeling-bg relative -mt-20 lg:-mt-24 pt-28 pb-16 lg:pt-36 lg:pb-20 overflow-hidden">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-4 reveal active">
+            <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white text-xs font-semibold uppercase tracking-widest text-[#F28F4B] border border-[#D9B6BC]/50 shadow-sm">
+                Chi sono
+            </span>
+            <h1 class="font-editorial text-4xl sm:text-5xl lg:text-6xl font-normal text-[#232121] leading-tight">
+                Ciao! Sono <span class="italic font-light text-[#F28F4B]">Daniela Tartarini</span>
+            </h1>
+            <p class="text-base sm:text-lg text-black/80 max-w-2xl mx-auto leading-relaxed">
+                Consulente della Relazione Felina® diplomata SIUA. Accompagno chi vive con un gatto a comprenderne il linguaggio, le emozioni e i bisogni naturali.
+            </p>
+        </div>
+    </section>
+
+    <!-- Biografia & Foto -->
+    <section class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+
+                <!-- Foto + Video Intervista -->
+                <div class="lg:col-span-5 space-y-6 reveal">
+                    <div class="relative rounded-3xl overflow-hidden border-4 border-[#F9D2A9] shadow-xl bg-[#FEF7ED] aspect-[4/4.6] group">
+                        <img src="assets/hero-daniela-gatto.JPEG"
+                             data-asset-base="hero-daniela-gatto"
+                             onerror="resolveAssetFallback(this)"
+                             alt="Daniela Tartarini sorridente insieme a un gatto rosso"
+                             class="w-full h-full object-cover object-[50%_18%] group-hover:scale-105 transition-transform duration-700">
+                        <div class="absolute inset-0 bg-gradient-to-t from-[#260C09]/75 via-[#260C09]/10 to-transparent"></div>
+                        <div class="absolute bottom-6 left-6 right-6 text-white">
+                            <span class="px-3 py-1 rounded-full bg-[#F28F4B] text-white text-xs font-semibold">La mia storia</span>
+                            <h2 class="font-editorial text-3xl font-medium mt-2">Daniela Tartarini</h2>
+                            <p class="text-xs text-white/85 mt-1">Consulente della Relazione Felina® diplomata SIUA</p>
+                        </div>
+                    </div>
+
+                    <div class="card-hover bg-[#FEF7ED] p-6 rounded-3xl border border-[#D9B6BC]/50 shadow-sm flex items-center justify-between gap-4">
+                        <div class="space-y-1">
+                            <span class="text-[11px] font-semibold uppercase tracking-wider text-[#232121]/70">Video Presentazione</span>
+                            <h3 class="font-editorial text-xl font-medium text-[#F28F4B]">Guarda la mia intervista</h3>
+                            <p class="text-xs text-[#232121]/75">Scopri come svolgo le consulenze e cosa significa ascoltare davvero il tuo gatto.</p>
+                        </div>
+                        <button onclick="openVideoModal()" aria-label="Guarda la mia intervista" class="pulse-ring w-14 h-14 rounded-2xl bg-[#F28F4B] hover:bg-[#232121] text-white flex items-center justify-center shrink-0 shadow-md hover:scale-105 transition-transform">
+                            <i class="ph-fill ph-play text-2xl"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Racconto personale + Citazione + 8 Attestati -->
+                <div class="lg:col-span-7 space-y-6 reveal">
+                    <h2 class="font-editorial text-3xl sm:text-4xl font-medium text-[#232121] leading-tight">
+                        Dallo studio delle culture orientali all’etologia felina.
+                    </h2>
+
+                    <blockquote class="p-6 rounded-2xl bg-[#FFE9ED] border-l-4 border-[#F28F4B] font-editorial italic text-lg sm:text-xl text-[#232121] leading-relaxed">
+                        “Mi piace fermarmi ad osservare e conoscere ogni gatto che incontro per strada, rispettando la sua libertà e il suo desiderio, o meno, di avvicinarsi.”
+                    </blockquote>
+
+                    <div class="space-y-4 text-sm sm:text-base text-black/80 leading-relaxed">
+                        <p>
+                            I gatti hanno sempre fatto parte della mia vita, ma la svolta è arrivata quando ho capito che <strong class="text-[#232121] font-semibold">amarli non basta: bisogna anche comprenderli nella loro unicità di specie</strong>.
+                        </p>
+                        <p>
+                            Dopo la laurea in <em>Storia e Civiltà Orientali</em> e diverse esperienze lavorative, ho deciso di ascoltare la mia vocazione più autentica. Nel 2024 ho iniziato il percorso presso la <strong class="text-[#232121] font-semibold">SIUA</strong> (Scuola di Interazione Uomo-Animale fondata da Roberto Marchesini) e nel 2025 ho conseguito il <strong class="text-[#232121] font-semibold">Diploma di Consulente della Relazione Felina®</strong>, sposando l’approccio <strong class="text-[#232121] font-semibold">cognitivo-zooantropologico</strong>.
+                        </p>
+                        <p>
+                            Accanto allo studio e all'aggiornamento costante attraverso webinar, seminari e letture specialistiche, ho arricchito la mia esperienza sul campo con il volontariato, l’attività di <em>Cat Sitter</em> e l’osservazione libera dei gatti nei contesti urbani e naturali. Oggi aiuto chi vive con un gatto a ritrovare equilibrio, rispetto e fiducia reciproca — online in tutta Italia e, quando serve, anche a domicilio su Bologna.
+                        </p>
+                    </div>
+
+                    <!-- Attestati & Formazione Continua -->
+                    <div class="pt-4">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                            <h3 class="font-editorial text-2xl font-medium text-[#232121] flex items-center gap-2">
+                                <i class="ph-duotone ph-certificate text-[#F28F4B]"></i>
+                                Attestati & Formazione Continua
+                            </h3>
+                            <span class="text-xs text-[#232121]/65">Clicca su un attestato per i dettagli</span>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3" id="certificates-grid"></div>
+
+                        <div id="cert-detail-banner" class="mt-4 p-4 rounded-2xl bg-[#FFE9ED] border border-[#D9B6BC]/60 text-xs sm:text-sm text-[#232121] flex items-center gap-3">
+                            <i class="ph-fill ph-seal-check text-[#F28F4B] text-2xl shrink-0"></i>
+                            <span id="cert-detail-text"><strong>Diploma SIUA Consulente della Relazione Felina®:</strong> Formazione specialistica completa con approccio cognitivo-zooantropologico per la gestione relazionale e comportamentale del gatto.</span>
+                        </div>
+                    </div>
+
+                    <div class="pt-4 flex flex-wrap gap-3">
+                        <a href="percorsi.html" class="bg-[#F28F4B] hover:bg-[#232121] text-white px-7 py-3.5 rounded-2xl font-semibold text-sm transition-all inline-flex items-center gap-2 shadow-sm">
+                            <span>Scopri i miei Percorsi</span><i class="ph-bold ph-arrow-right"></i>
+                        </a>
+                        <a href="contatti.html" class="bg-white hover:bg-[#FFE9ED] text-[#232121] border border-[#232121]/20 px-7 py-3.5 rounded-2xl font-semibold text-sm transition-all inline-flex items-center gap-2">
+                            <span>Scrivimi</span>
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer compatto -->
+    <footer class="bg-[#260C09] text-white/90 py-7 border-t border-[#615F5F]">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col lg:flex-row items-center justify-between gap-5 pb-4 border-b border-white/15">
+                <div class="flex items-center gap-2">
+                    <a href="https://www.instagram.com/feeling_felino/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="w-8 h-8 rounded-full bg-white/10 hover:bg-[#F28F4B] text-white flex items-center justify-center transition-colors"><i class="ph-bold ph-instagram-logo text-base"></i></a>
+                    <a href="https://www.tiktok.com/@feeling_felino" target="_blank" rel="noopener noreferrer" aria-label="TikTok" class="w-8 h-8 rounded-full bg-white/10 hover:bg-[#F28F4B] text-white flex items-center justify-center transition-colors"><i class="ph-bold ph-tiktok-logo text-base"></i></a>
+                    <a href="https://www.youtube.com/@FeelingFelino-CRF" target="_blank" rel="noopener noreferrer" aria-label="YouTube" class="w-8 h-8 rounded-full bg-white/10 hover:bg-[#F28F4B] text-white flex items-center justify-center transition-colors"><i class="ph-bold ph-youtube-logo text-base"></i></a>
+                    <a href="https://www.amazon.it/shop/feeling_felino" target="_blank" rel="noopener noreferrer" aria-label="Vetrina Amazon" class="w-8 h-8 rounded-full bg-white/10 hover:bg-[#F28F4B] text-white flex items-center justify-center transition-colors"><i class="ph-bold ph-storefront text-base"></i></a>
+                    <a href="https://payhip.com/FeelingFelino" target="_blank" rel="noopener noreferrer" data-guides-shop aria-label="Guide" title="Guide" class="w-8 h-8 rounded-full bg-white/10 hover:bg-[#F28F4B] text-white flex items-center justify-center transition-colors"><i class="ph-bold ph-book-open-text text-base"></i></a>
+                    <a href="mailto:info@feelingfelino.it" aria-label="Email" class="w-8 h-8 rounded-full bg-white/10 hover:bg-[#F28F4B] text-white flex items-center justify-center transition-colors"><i class="ph-bold ph-envelope-simple text-base"></i></a>
+                </div>
+                <nav aria-label="Navigazione footer" class="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-xs sm:text-sm text-white/80">
+                    <a href="index.html" class="hover:text-[#F28F4B] transition-colors">Home</a>
+                    <a href="chi-sono.html" class="text-[#F28F4B] font-semibold">Chi sono</a>
+                    <a href="percorsi.html" class="hover:text-[#F28F4B] transition-colors">Percorsi</a>
+                    <a href="guide.html" class="hover:text-[#F28F4B] transition-colors">Guide</a>
+                    <a href="gift-card.html" class="hover:text-[#F28F4B] transition-colors">Gift Card</a>
+                    <a href="blog.html" class="hover:text-[#F28F4B] transition-colors">Blog</a>
+                    <a href="contatti.html" class="hover:text-[#F28F4B] transition-colors">Contatti</a>
+                </nav>
+                <div class="flex flex-wrap items-center justify-center gap-3 text-xs text-white/75">
+                    <button onclick="openTermsModal()" class="underline hover:text-[#F28F4B]">Termini</button>
+                    <span>•</span>
+                    <button onclick="openPrivacyPolicy()" class="underline hover:text-[#F28F4B]">Privacy Policy</button>
+                    <span>•</span>
+                    <button onclick="openCookiePolicy()" class="underline hover:text-[#F28F4B]">Cookie Policy</button>
+                </div>
+            </div>
+            <div class="pt-3.5 text-center text-xs text-white/65">
+                Copyright © 2026 Daniela Tartarini – Consulente della Relazione Felina® SIUA – P.Iva: 04283621201 – <a href="mailto:info@feelingfelino.it" class="underline hover:text-[#F28F4B]">info@feelingfelino.it</a>
+                <p class="text-[11px] text-white/50 mt-1">In qualità di Affiliato Amazon io ricevo un guadagno dagli acquisti idonei.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const certificates = [
+            { title: "Diploma Consulente della Relazione Felina®", org: "SIUA (Scuola Interazione Uomo Animale)", detail: "Diploma ufficiale SIUA (2024–2025): formazione specialistica con approccio cognitivo-zooantropologico per la consulenza relazionale e comportamentale felina." },
+            { title: "Attestato Percorso Salute Felina", org: "Formazione Specialistica", detail: "Approfondimento sul legame tra benessere fisico, segnali di dolore somatico e ripercussioni sul comportamento del gatto." },
+            { title: "Attestato Obiettivo Felinità", org: "Etologia e Comportamento", detail: "Studio approfondito sulle motivazioni di specie, gioco predatorio e rispetto della natura felina in ambiente domestico." },
+            { title: "Gestione del Gattino appena trovato", org: "Sviluppo Precoce", detail: "Competenze dedicate all'accoglienza, socializzazione primaria e corretta gestione dei gattini orfani o provenienti da colonia." },
+            { title: "Il Gatto Anziano (Senior Cat)", org: "Benessere nella Terza Età", detail: "Adattamento ambientale, supporto cognitivo e gestione empatica dei cambiamenti comportamentali nel gatto senior." },
+            { title: "Microbiota e Comportamento Felino", org: "Asse Intestino-Cervello", detail: "Aggiornamento scientifico sull'influenza dell'alimentazione e del microbiota intestinale sugli stati d'ansia e stress nel gatto." },
+            { title: "Webinar 10 Incontri SIUA", org: "Aggiornamento Continuo SIUA", detail: "Ciclo intensivo di seminari relazionali tenuti dai docenti della Scuola di Interazione Uomo Animale." },
+            { title: "Il Giardino Aromatico per Felini", org: "Arricchimento Olfattivo & Botanico", detail: "Utilizzo sicuro di erbe aromatiche e piante (nepeta, valeriana, matatabi) per stimolare l'olfatto e il rilassamento del gatto." }
+        ];
+
+        function renderCertificates() {
+            const container = document.getElementById('certificates-grid');
+            if (!container) return;
+            container.innerHTML = certificates.map((c, idx) => `
+                <button type="button" id="cert-btn-${idx}" onclick="showCertificateDetail(${idx})" class="text-left p-3.5 rounded-2xl bg-white hover:bg-[#FFE9ED] border ${idx === 0 ? 'border-[#F28F4B] ring-1 ring-[#F28F4B]/30' : 'border-[#D9B6BC]/55'} transition-all flex items-start gap-3 group">
+                    <div class="w-8 h-8 rounded-xl bg-[#F9D2A9] text-[#232121] flex items-center justify-center shrink-0 mt-0.5 group-hover:bg-[#F28F4B] group-hover:text-white transition-colors">
+                        <i class="ph-bold ph-medal"></i>
+                    </div>
+                    <div>
+                        <p class="text-xs font-semibold text-[#232121] leading-snug">${c.title}</p>
+                        <p class="text-[11px] text-[#232121]/70">${c.org}</p>
+                    </div>
+                </button>
+            `).join('');
+        }
+
+        function showCertificateDetail(idx) {
+            const c = certificates[idx];
+            certificates.forEach((_, i) => {
+                const btn = document.getElementById(`cert-btn-${i}`);
+                if (!btn) return;
+                if (i === idx) {
+                    btn.classList.add('border-[#F28F4B]', 'ring-1', 'ring-[#F28F4B]/30');
+                    btn.classList.remove('border-[#D9B6BC]/55');
+                } else {
+                    btn.classList.remove('border-[#F28F4B]', 'ring-1', 'ring-[#F28F4B]/30');
+                    btn.classList.add('border-[#D9B6BC]/55');
+                }
+            });
+            document.getElementById('cert-detail-text').innerHTML = `<strong>${c.title} (${c.org}):</strong> ${c.detail}`;
+            triggerAnim(document.getElementById('cert-detail-banner'), 'animate-swap');
+        }
+
+        window.addEventListener('DOMContentLoaded', renderCertificates);
+    </script>
+</body>
+</html>

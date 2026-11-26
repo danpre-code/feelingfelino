@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="it" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guide Pratiche PDF sul Benessere Felino | Feeling Felino – Daniela Tartarini</title>
+    <meta name="description" content="Guide pratiche in formato PDF scritte da Daniela Tartarini, Consulente della Relazione Felina® SIUA, per comprendere e migliorare la convivenza con il tuo gatto in autonomia.">
+    <link rel="canonical" href="https://www.feelingfelino.it/guide/">
+    <link rel="icon" type="image/png" href="assets/logo-trasparente.png">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..600&family=Fredoka:wght@300..600&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <link href="https://assets.calendly.com/assets/external/widget.css" rel="stylesheet">
+    <script src="https://assets.calendly.com/assets/external/widget.js" type="text/javascript" async></script>
+    <link rel="stylesheet" href="assets/site.css?v=3">
+    <script src="assets/site.js?v=3" defer></script>
+</head>
+<body class="antialiased selection:bg-[#F28F4B] selection:text-white">
+
+    <div id="scroll-progress" class="fixed top-0 left-0 h-1 bg-[#F28F4B] z-[60] transition-all duration-100" style="width: 0%;"></div>
+    <div id="cursor-ring"></div>
+
+    <!-- Header -->
+    <header id="main-header" class="relative z-50 glass-header">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between lg:grid lg:grid-cols-[1fr_auto_1fr] lg:items-center lg:gap-8 xl:gap-12 h-20 lg:h-24">
+                <nav aria-label="Menu principale sinistra" class="hidden lg:flex items-center justify-end space-x-6 xl:space-x-7 text-sm font-medium tracking-wide text-[#232121] whitespace-nowrap">
+                    <a href="index.html" class="hover:text-black transition-colors py-2 relative group">Home<span class="absolute bottom-0 left-0 w-0 h-[3px] bg-black transition-all duration-300 group-hover:w-full"></span></a>
+                    <a href="chi-sono.html" class="hover:text-black transition-colors py-2 relative group">Chi sono<span class="absolute bottom-0 left-0 w-0 h-[3px] bg-black transition-all duration-300 group-hover:w-full"></span></a>
+                    <a href="percorsi.html" class="hover:text-black transition-colors py-2 relative group">Percorsi<span class="absolute bottom-0 left-0 w-0 h-[3px] bg-black transition-all duration-300 group-hover:w-full"></span></a>
+                </nav>
+
+                <a href="index.html" aria-label="Feeling Felino - Home" class="flex flex-col items-center justify-center group focus:outline-none py-1">
+                    <img src="assets/logo-trasparente.png" alt="Logo Feeling Felino" class="h-14 sm:h-16 lg:h-[74px] w-auto object-contain group-hover:scale-105 transition-transform duration-300">
+                    <img src="assets/logo-scritta.png" alt="" aria-hidden="true" class="h-6 sm:h-7 lg:h-8 -mt-2.5 sm:-mt-3 lg:-mt-3.5 w-auto object-contain">
+                    <span class="sr-only">Feeling Felino</span>
+                </a>
+
+                <nav aria-label="Menu principale destra" class="hidden lg:flex items-center justify-start space-x-5 xl:space-x-6 text-sm font-medium tracking-wide text-[#232121] whitespace-nowrap">
+                    <a href="guide.html" aria-current="page" class="text-black font-semibold py-2 relative group">Guide<span class="absolute bottom-0 left-0 w-full h-[3px] bg-black"></span></a>
+                    <a href="gift-card.html" class="hover:text-black transition-colors py-2 relative group">Gift Card<span class="absolute bottom-0 left-0 w-0 h-[3px] bg-black transition-all duration-300 group-hover:w-full"></span></a>
+                    <a href="blog.html" class="hover:text-black transition-colors py-2 relative group">Blog<span class="absolute bottom-0 left-0 w-0 h-[3px] bg-black transition-all duration-300 group-hover:w-full"></span></a>
+                    <a href="contatti.html" class="hover:text-black transition-colors py-2 relative group">Contatti<span class="absolute bottom-0 left-0 w-0 h-[3px] bg-black transition-all duration-300 group-hover:w-full"></span></a>
+                </nav>
+
+                <div class="flex items-center gap-2 lg:hidden">
+                    <button id="mobile-menu-btn" aria-label="Apri menu" class="p-2.5 rounded-xl bg-white/80 text-[#232121] hover:text-[#F28F4B] border border-[#D9B6BC]/40">
+                        <i class="ph-bold ph-list text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <div id="mobile-menu" class="hidden lg:hidden bg-white border-t-2 border-[#F28F4B] border-b border-[#D9B6BC]/40 px-6 pt-3 pb-6 space-y-3 shadow-xl">
+            <div class="grid grid-cols-2 gap-2 pt-2">
+                <a href="index.html" class="mobile-link px-4 py-3 rounded-xl bg-[#FEF7ED] text-[#232121] font-medium text-sm flex items-center gap-2"><i class="ph ph-house text-[#F28F4B]"></i> Home</a>
+                <a href="chi-sono.html" class="mobile-link px-4 py-3 rounded-xl bg-[#FEF7ED] text-[#232121] font-medium text-sm flex items-center gap-2"><i class="ph ph-user-circle text-[#F28F4B]"></i> Chi sono</a>
+                <a href="percorsi.html" class="mobile-link px-4 py-3 rounded-xl bg-[#FEF7ED] text-[#232121] font-medium text-sm flex items-center gap-2"><i class="ph ph-chats-circle text-[#F28F4B]"></i> Percorsi</a>
+                <a href="guide.html" class="mobile-link px-4 py-3 rounded-xl bg-[#FFE9ED] text-[#232121] font-semibold text-sm flex items-center gap-2"><i class="ph-fill ph-book-open-text text-[#F28F4B]"></i> Guide</a>
+                <a href="gift-card.html" class="mobile-link px-4 py-3 rounded-xl bg-[#FEF7ED] text-[#232121] font-medium text-sm flex items-center gap-2"><i class="ph ph-gift text-[#F28F4B]"></i> Gift Card</a>
+                <a href="blog.html" class="mobile-link px-4 py-3 rounded-xl bg-[#FEF7ED] text-[#232121] font-medium text-sm flex items-center gap-2"><i class="ph ph-article text-[#F28F4B]"></i> Blog</a>
+                <a href="contatti.html" class="mobile-link col-span-2 px-4 py-3 rounded-xl bg-[#FEF7ED] text-[#232121] font-medium text-sm flex items-center justify-center gap-2"><i class="ph ph-envelope-simple text-[#F28F4B]"></i> Contatti</a>
+            </div>
+            <a href="percorsi.html" class="mobile-link block w-full text-center bg-[#F28F4B] hover:bg-[#232121] text-white py-3.5 rounded-xl font-semibold text-sm shadow-sm transition-colors">
+                Prenota una Consulenza
+            </a>
+        </div>
+    </header>
+
+    <!-- Page Hero -->
+    <section class="hero-feeling-bg relative -mt-20 lg:-mt-24 pt-28 pb-16 lg:pt-36 lg:pb-20 overflow-hidden">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-4 reveal active">
+            <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white text-xs font-semibold uppercase tracking-widest text-[#F28F4B] border border-[#D9B6BC]/50 shadow-sm">
+                <i class="ph-fill ph-book-open-text"></i> Le Guide di Feeling Felino
+            </span>
+            <h1 class="font-editorial text-4xl sm:text-5xl lg:text-6xl font-normal text-[#232121] leading-tight">
+                Guide Pratiche <span class="italic font-light text-[#F28F4B]">dal punto di vista del tuo gatto</span>
+            </h1>
+            <p class="text-base sm:text-lg text-black/80 max-w-2xl mx-auto leading-relaxed">
+                Manuali digitali illustrati con consigli concreti da mettere in pratica a casa, per fare scelte attente ai bisogni del tuo gatto nelle situazioni di ogni giorno e in occasioni particolari.
+            </p>
+        </div>
+    </section>
+
+    <!-- Presentazione Collana Guide -->
+    <section class="py-20 bg-white">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+
+            <!-- CARD PRINCIPALE COLLANA GUIDE (Generica / Evergreen) -->
+            <div class="bg-[#FEF7ED] rounded-[32px] p-7 sm:p-10 border border-[#E5D7C6] shadow-lg reveal">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+                    <!-- Mockup Editoriale Collana PDF -->
+                    <div class="lg:col-span-5">
+                        <div class="relative mx-auto max-w-xs py-2">
+                            <!-- Foglio secondario sullo sfondo per effetto collana -->
+                            <div class="hidden sm:block absolute inset-0 translate-x-3 translate-y-2 rotate-3 rounded-3xl bg-[#F9D2A9]/65 border border-[#D9B6BC]/60 shadow-md"></div>
+                            <!-- Copertina principale stile editoriale Feeling Felino -->
+                            <div class="gift-voucher-card relative aspect-[3/4] rounded-3xl bg-[#FFFDF9] text-[#232121] p-7 shadow-2xl border-2 border-[#E5D7C6] flex flex-col justify-between overflow-hidden">
+                                <div class="absolute -right-12 -top-12 w-40 h-40 rounded-full bg-[#F28F4B]/12 blur-2xl"></div>
+                                <div class="absolute -left-10 -bottom-10 w-36 h-36 rounded-full bg-[#F9D2A9]/30 blur-2xl"></div>
+
+                                <div class="flex items-center justify-between relative z-10">
+                                    <span class="px-3 py-1 rounded-full bg-[#F28F4B] text-white text-[10px] font-bold uppercase tracking-widest">Guide PDF</span>
+                                    <img src="assets/logo-trasparente.png" alt="Logo Feeling Felino" class="h-10 w-auto object-contain">
+                                </div>
+
+                                <div class="space-y-3 relative z-10 my-auto py-4">
+                                    <p class="text-[10px] font-bold uppercase tracking-[0.2em] text-[#F28F4B]">Le Guide di Feeling Felino</p>
+                                    <h2 class="font-editorial text-2xl sm:text-3xl font-medium leading-snug text-[#232121]">
+                                        Consigli pratici dal punto di vista del tuo gatto
+                                    </h2>
+                                    <div class="w-12 h-0.5 bg-[#F28F4B]/60 rounded-full"></div>
+                                    <p class="text-xs text-[#232121]/75 leading-relaxed">
+                                        Indice cliccabile, schede da conservare, promemoria da spuntare e fonti scientifiche verificate.
+                                    </p>
+                                </div>
+
+                                <div class="pt-4 border-t border-[#E5D7C6] flex items-center justify-between text-[11px] text-[#232121]/75 relative z-10">
+                                    <span class="font-medium text-[#232121]">Dott.ssa Daniela Tartarini</span>
+                                    <span class="text-[#F28F4B] font-semibold">Formato PDF</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Dettagli Collana Guide -->
+                    <div class="lg:col-span-7 space-y-5">
+                        <div class="flex flex-wrap items-center gap-2.5">
+                            <span class="px-3.5 py-1 rounded-full bg-[#28A745]/15 text-[#28A745] text-xs font-semibold uppercase tracking-wider">Formato digitale PDF</span>
+                            <span class="px-3.5 py-1 rounded-full bg-white text-[#232121]/75 text-xs font-medium border border-[#E5D7C6]">Smartphone, Tablet, PC &amp; Stampa</span>
+                        </div>
+
+                        <h2 class="font-editorial text-3xl sm:text-4xl font-medium text-[#232121] leading-tight">
+                            Strumenti chiari e concreti per la vita di tutti i giorni
+                        </h2>
+                        <p class="text-sm sm:text-base text-black/80 leading-relaxed">
+                            Nelle mie guide raccolgo consigli pratici da mettere subito in atto a casa, pensati per aiutarti a comprendere i bisogni del tuo gatto e a fare scelte serene e consapevoli — sia nella routine quotidiana sia in occasioni particolari.
+                        </p>
+
+                        <ul class="space-y-2.5 text-sm text-[#232121]">
+                            <li class="flex items-start gap-2.5"><i class="ph-fill ph-check-circle text-[#28A745] text-lg shrink-0 mt-0.5"></i><span><strong>Indice interattivo e illustrazioni curate:</strong> trovi subito ciò che ti serve da telefono, tablet o PC</span></li>
+                            <li class="flex items-start gap-2.5"><i class="ph-fill ph-check-circle text-[#28A745] text-lg shrink-0 mt-0.5"></i><span><strong>Rubriche “Lo sai che?”:</strong> spiegazioni chiare e rispettose per leggere i suoi comportamenti oltre i falsi miti</span></li>
+                            <li class="flex items-start gap-2.5"><i class="ph-fill ph-check-circle text-[#28A745] text-lg shrink-0 mt-0.5"></i><span><strong>Schede da conservare e promemoria da spuntare:</strong> checklist interattive e fogli stampabili per uso personale</span></li>
+                            <li class="flex items-start gap-2.5"><i class="ph-fill ph-check-circle text-[#28A745] text-lg shrink-0 mt-0.5"></i><span><strong>Fonti scientifiche e linee guida veterinarie:</strong> ogni guida riporta i riferimenti e gli studi consultati</span></li>
+                        </ul>
+
+                        <div class="pt-3 flex flex-wrap items-center gap-4">
+                            <a href="https://payhip.com/FeelingFelino" target="_blank" rel="noopener noreferrer" id="guides-primary-cta" data-guides-shop class="bg-[#F28F4B] hover:bg-[#232121] text-white px-7 py-4 rounded-2xl text-sm sm:text-base font-semibold shadow-md transition-all inline-flex items-center gap-2.5">
+                                <i class="ph-bold ph-shopping-bag-open text-lg"></i>
+                                <span>Vai allo Shop delle Guide</span>
+                                <i class="ph-bold ph-arrow-up-right text-base"></i>
+                            </a>
+                            <span class="text-xs text-[#232121]/70">Acquisto sicuro su Payhip • Download immediato in PDF</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 4 Pilastri delle Guide di Feeling Felino -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 reveal">
+                <div class="bg-[#FFFDF9] rounded-3xl p-6 border border-[#E5D7C6] shadow-sm space-y-2.5">
+                    <div class="w-11 h-11 rounded-2xl bg-[#FFE9ED] text-[#F28F4B] flex items-center justify-center text-xl">
+                        <i class="ph-fill ph-paw-print"></i>
+                    </div>
+                    <h3 class="font-editorial text-xl font-medium text-[#232121]">Dal suo punto di vista</h3>
+                    <p class="text-xs sm:text-sm text-[#232121]/75 leading-relaxed">
+                        Nessun giudizio e zero tecnicismi inutili: osserviamo casa, abitudini e segnali mettendoci davvero nei panni del gatto.
+                    </p>
+                </div>
+
+                <div class="bg-[#FFFDF9] rounded-3xl p-6 border border-[#E5D7C6] shadow-sm space-y-2.5">
+                    <div class="w-11 h-11 rounded-2xl bg-[#EEF1E8] text-[#232121] flex items-center justify-center text-xl">
+                        <i class="ph-fill ph-check-square-offset"></i>
+                    </div>
+                    <h3 class="font-editorial text-xl font-medium text-[#232121]">Schede pronte all’uso</h3>
+                    <p class="text-xs sm:text-sm text-[#232121]/75 leading-relaxed">
+                        Promemoria da spuntare sul PDF o su carta, schede pratiche da compilare e indicazioni chiare su quando contattare il veterinario.
+                    </p>
+                </div>
+
+                <div class="bg-[#FFFDF9] rounded-3xl p-6 border border-[#E5D7C6] shadow-sm space-y-2.5">
+                    <div class="w-11 h-11 rounded-2xl bg-[#FEF7ED] text-[#F28F4B] flex items-center justify-center text-xl">
+                        <i class="ph-fill ph-graduation-cap"></i>
+                    </div>
+                    <h3 class="font-editorial text-xl font-medium text-[#232121]">Fonti verificate</h3>
+                    <p class="text-xs sm:text-sm text-[#232121]/75 leading-relaxed">
+                        Indicazioni fondate su linee guida internazionali (AAFP/ISFM, iCatCare, Cats Protection) e studi aggiornati, citati in fondo a ogni guida.
+                    </p>
+                </div>
+
+                <div class="bg-[#FFFDF9] rounded-3xl p-6 border border-[#E5D7C6] shadow-sm space-y-2.5">
+                    <div class="w-11 h-11 rounded-2xl bg-[#FFE9ED] text-[#F28F4B] flex items-center justify-center text-xl">
+                        <i class="ph-fill ph-device-mobile"></i>
+                    </div>
+                    <h3 class="font-editorial text-xl font-medium text-[#232121]">Sempre a portata di mano</h3>
+                    <p class="text-xs sm:text-sm text-[#232121]/75 leading-relaxed">
+                        Manuali in PDF da consultare con calma quando ti serve, con indice cliccabile e possibilità di stampa per uso personale.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Nota informativa trasparente -->
+            <div class="bg-[#EEF1E8]/70 rounded-2xl px-6 py-4 border border-[#B2B8A3]/45 flex items-start gap-3 text-xs sm:text-sm text-[#232121]/80 reveal">
+                <i class="ph-fill ph-info text-[#F28F4B] text-lg shrink-0 mt-0.5"></i>
+                <p class="leading-relaxed">
+                    <strong class="text-[#232121]">Nota informativa:</strong> le guide hanno finalità informative e pratiche per accompagnarti nelle scelte di tutti i giorni; non sostituiscono una consulenza personalizzata sulla relazione felina né una visita, diagnosi o trattamento veterinario.
+                </p>
+            </div>
+
+            <!-- Box ponte verso Consulenze 1-a-1 -->
+            <div class="bg-[#FFE9ED] rounded-3xl p-7 sm:p-9 border border-[#D9B6BC]/60 flex flex-col md:flex-row items-center justify-between gap-6 reveal">
+                <div class="space-y-1.5 max-w-xl">
+                    <h3 class="font-editorial text-2xl sm:text-3xl font-medium text-[#232121]">Preferisci un piano su misura per il tuo gatto?</h3>
+                    <p class="text-sm text-black/80">Se stai affrontando una situazione specifica o delicata, possiamo lavorarci insieme in una videoconsulenza personalizzata.</p>
+                </div>
+                <a href="percorsi.html" class="shrink-0 bg-[#F28F4B] hover:bg-[#232121] text-white px-6 py-3.5 rounded-2xl text-sm font-semibold transition-all inline-flex items-center gap-2 shadow-sm">
+                    <span>Scopri i Percorsi</span><i class="ph-bold ph-arrow-right"></i>
+                </a>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Footer compatto -->
+    <footer class="bg-[#260C09] text-white/90 py-7 border-t border-[#615F5F]">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col lg:flex-row items-center justify-between gap-5 pb-4 border-b border-white/15">
+                <div class="flex items-center gap-2">
+                    <a href="https://www.instagram.com/feeling_felino/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="w-8 h-8 rounded-full bg-white/10 hover:bg-[#F28F4B] text-white flex items-center justify-center transition-colors"><i class="ph-bold ph-instagram-logo text-base"></i></a>
+                    <a href="https://www.tiktok.com/@feeling_felino" target="_blank" rel="noopener noreferrer" aria-label="TikTok" class="w-8 h-8 rounded-full bg-white/10 hover:bg-[#F28F4B] text-white flex items-center justify-center transition-colors"><i class="ph-bold ph-tiktok-logo text-base"></i></a>
+                    <a href="https://www.youtube.com/@FeelingFelino-CRF" target="_blank" rel="noopener noreferrer" aria-label="YouTube" class="w-8 h-8 rounded-full bg-white/10 hover:bg-[#F28F4B] text-white flex items-center justify-center transition-colors"><i class="ph-bold ph-youtube-logo text-base"></i></a>
+                    <a href="https://www.amazon.it/shop/feeling_felino" target="_blank" rel="noopener noreferrer" aria-label="Vetrina Amazon" class="w-8 h-8 rounded-full bg-white/10 hover:bg-[#F28F4B] text-white flex items-center justify-center transition-colors"><i class="ph-bold ph-storefront text-base"></i></a>
+                    <a href="https://payhip.com/FeelingFelino" target="_blank" rel="noopener noreferrer" data-guides-shop aria-label="Guide" title="Guide" class="w-8 h-8 rounded-full bg-white/10 hover:bg-[#F28F4B] text-white flex items-center justify-center transition-colors"><i class="ph-bold ph-book-open-text text-base"></i></a>
+                    <a href="mailto:info@feelingfelino.it" aria-label="Email" class="w-8 h-8 rounded-full bg-white/10 hover:bg-[#F28F4B] text-white flex items-center justify-center transition-colors"><i class="ph-bold ph-envelope-simple text-base"></i></a>
+                </div>
+                <nav aria-label="Navigazione footer" class="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-xs sm:text-sm text-white/80">
+                    <a href="index.html" class="hover:text-[#F28F4B] transition-colors">Home</a>
+                    <a href="chi-sono.html" class="hover:text-[#F28F4B] transition-colors">Chi sono</a>
+                    <a href="percorsi.html" class="hover:text-[#F28F4B] transition-colors">Percorsi</a>
+                    <a href="guide.html" class="text-[#F28F4B] font-semibold">Guide</a>
+                    <a href="gift-card.html" class="hover:text-[#F28F4B] transition-colors">Gift Card</a>
+                    <a href="blog.html" class="hover:text-[#F28F4B] transition-colors">Blog</a>
+                    <a href="contatti.html" class="hover:text-[#F28F4B] transition-colors">Contatti</a>
+                </nav>
+                <div class="flex flex-wrap items-center justify-center gap-3 text-xs text-white/75">
+                    <button onclick="openTermsModal()" class="underline hover:text-[#F28F4B]">Termini</button>
+                    <span>•</span>
+                    <button onclick="openPrivacyPolicy()" class="underline hover:text-[#F28F4B]">Privacy Policy</button>
+                    <span>•</span>
+                    <button onclick="openCookiePolicy()" class="underline hover:text-[#F28F4B]">Cookie Policy</button>
+                </div>
+            </div>
+            <div class="pt-3.5 text-center text-xs text-white/65">
+                Copyright © 2026 Daniela Tartarini – Consulente della Relazione Felina® SIUA – P.Iva: 04283621201 – <a href="mailto:info@feelingfelino.it" class="underline hover:text-[#F28F4B]">info@feelingfelino.it</a>
+                <p class="text-[11px] text-white/50 mt-1">In qualità di Affiliato Amazon io ricevo un guadagno dagli acquisti idonei.</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="it" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gift Card Consulenza Felina | Regala un Buono | Feeling Felino</title>
+    <meta name="description" content="Regala una Gift Card Feeling Felino per una consulenza sulla relazione felina. Scegli il percorso o l'importo che preferisci: buono digitale personalizzato valido 12 mesi.">
+    <link rel="canonical" href="https://www.feelingfelino.it/gift-card/">
+    <link rel="icon" type="image/png" href="assets/logo-trasparente.png">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..600&family=Fredoka:wght@300..600&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <link href="https://assets.calendly.com/assets/external/widget.css" rel="stylesheet">
+    <script src="https://assets.calendly.com/assets/external/widget.js" type="text/javascript" async></script>
+    <link rel="stylesheet" href="assets/site.css?v=3">
+    <script src="assets/site.js?v=3" defer></script>
+</head>
+<body class="antialiased selection:bg-[#F28F4B] selection:text-white">
+
+    <div id="scroll-progress" class="fixed top-0 left-0 h-1 bg-[#F28F4B] z-[60] transition-all duration-100" style="width: 0%;"></div>
+    <div id="cursor-ring"></div>
+
+    <!-- Header -->
+    <header id="main-header" class="relative z-50 glass-header">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between lg:grid lg:grid-cols-[1fr_auto_1fr] lg:items-center lg:gap-8 xl:gap-12 h-20 lg:h-24">
+                <nav aria-label="Menu principale sinistra" class="hidden lg:flex items-center justify-end space-x-6 xl:space-x-7 text-sm font-medium tracking-wide text-[#232121] whitespace-nowrap">
+                    <a href="index.html" class="hover:text-black transition-colors py-2 relative group">Home<span class="absolute bottom-0 left-0 w-0 h-[3px] bg-black transition-all duration-300 group-hover:w-full"></span></a>
+                    <a href="chi-sono.html" class="hover:text-black transition-colors py-2 relative group">Chi sono<span class="absolute bottom-0 left-0 w-0 h-[3px] bg-black transition-all duration-300 group-hover:w-full"></span></a>
+                    <a href="percorsi.html" class="hover:text-black transition-colors py-2 relative group">Percorsi<span class="absolute bottom-0 left-0 w-0 h-[3px] bg-black transition-all duration-300 group-hover:w-full"></span></a>
+                </nav>
+
+                <a href="index.html" aria-label="Feeling Felino - Home" class="flex flex-col items-center justify-center group focus:outline-none py-1">
+                    <img src="assets/logo-trasparente.png" alt="Logo Feeling Felino" class="h-14 sm:h-16 lg:h-[74px] w-auto object-contain group-hover:scale-105 transition-transform duration-300">
+                    <img src="assets/logo-scritta.png" alt="" aria-hidden="true" class="h-6 sm:h-7 lg:h-8 -mt-2.5 sm:-mt-3 lg:-mt-3.5 w-auto object-contain">
+                    <span class="sr-only">Feeling Felino</span>
+                </a>
+
+                <nav aria-label="Menu principale destra" class="hidden lg:flex items-center justify-start space-x-5 xl:space-x-6 text-sm font-medium tracking-wide text-[#232121] whitespace-nowrap">
+                    <a href="guide.html" class="hover:text-black transition-colors py-2 relative group">Guide<span class="absolute bottom-0 left-0 w-0 h-[3px] bg-black transition-all duration-300 group-hover:w-full"></span></a>
+                    <a href="gift-card.html" aria-current="page" class="text-black font-semibold py-2 relative group">Gift Card<span class="absolute bottom-0 left-0 w-full h-[3px] bg-black"></span></a>
+                    <a href="blog.html" class="hover:text-black transition-colors py-2 relative group">Blog<span class="absolute bottom-0 left-0 w-0 h-[3px] bg-black transition-all duration-300 group-hover:w-full"></span></a>
+                    <a href="contatti.html" class="hover:text-black transition-colors py-2 relative group">Contatti<span class="absolute bottom-0 left-0 w-0 h-[3px] bg-black transition-all duration-300 group-hover:w-full"></span></a>
+                </nav>
+
+                <div class="flex items-center gap-2 lg:hidden">
+                    <button id="mobile-menu-btn" aria-label="Apri menu" class="p-2.5 rounded-xl bg-white/80 text-[#232121] hover:text-[#F28F4B] border border-[#D9B6BC]/40">
+                        <i class="ph-bold ph-list text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <div id="mobile-menu" class="hidden lg:hidden bg-white border-t-2 border-[#F28F4B] border-b border-[#D9B6BC]/40 px-6 pt-3 pb-6 space-y-3 shadow-xl">
+            <div class="grid grid-cols-2 gap-2 pt-2">
+                <a href="index.html" class="mobile-link px-4 py-3 rounded-xl bg-[#FEF7ED] text-[#232121] font-medium text-sm flex items-center gap-2"><i class="ph ph-house text-[#F28F4B]"></i> Home</a>
+                <a href="chi-sono.html" class="mobile-link px-4 py-3 rounded-xl bg-[#FEF7ED] text-[#232121] font-medium text-sm flex items-center gap-2"><i class="ph ph-user-circle text-[#F28F4B]"></i> Chi sono</a>
+                <a href="percorsi.html" class="mobile-link px-4 py-3 rounded-xl bg-[#FEF7ED] text-[#232121] font-medium text-sm flex items-center gap-2"><i class="ph ph-chats-circle text-[#F28F4B]"></i> Percorsi</a>
+                <a href="guide.html" class="mobile-link px-4 py-3 rounded-xl bg-[#FEF7ED] text-[#232121] font-medium text-sm flex items-center gap-2"><i class="ph ph-book-open-text text-[#F28F4B]"></i> Guide</a>
+                <a href="gift-card.html" class="mobile-link px-4 py-3 rounded-xl bg-[#FFE9ED] text-[#232121] font-semibold text-sm flex items-center gap-2"><i class="ph-fill ph-gift text-[#F28F4B]"></i> Gift Card</a>
+                <a href="blog.html" class="mobile-link px-4 py-3 rounded-xl bg-[#FEF7ED] text-[#232121] font-medium text-sm flex items-center gap-2"><i class="ph ph-article text-[#F28F4B]"></i> Blog</a>
+                <a href="contatti.html" class="mobile-link col-span-2 px-4 py-3 rounded-xl bg-[#FEF7ED] text-[#232121] font-medium text-sm flex items-center justify-center gap-2"><i class="ph ph-envelope-simple text-[#F28F4B]"></i> Contatti</a>
+            </div>
+            <a href="percorsi.html" class="mobile-link block w-full text-center bg-[#F28F4B] hover:bg-[#232121] text-white py-3.5 rounded-xl font-semibold text-sm shadow-sm transition-colors">
+                Prenota una Consulenza
+            </a>
+        </div>
+    </header>
+
+    <!-- Page Hero -->
+    <section class="hero-feeling-bg relative -mt-20 lg:-mt-24 pt-28 pb-16 lg:pt-36 lg:pb-20 overflow-hidden">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-4 reveal active">
+            <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white text-xs font-semibold uppercase tracking-widest text-[#F28F4B] border border-[#D9B6BC]/50 shadow-sm">
+                <i class="ph-fill ph-gift"></i> Idea Regalo Originale
+            </span>
+            <h1 class="font-editorial text-4xl sm:text-5xl lg:text-6xl font-normal text-[#232121] leading-tight">
+                Regala un buono per una consulenza <span class="italic font-light text-[#F28F4B]">(l’importo lo scegli tu)</span>
+            </h1>
+            <p class="text-base sm:text-lg text-black/80 max-w-2xl mx-auto leading-relaxed">
+                Un pensiero speciale e utile per chi ha appena adottato un gatto o desidera costruire una convivenza ancora più serena. Buono digitale valido 12 mesi.
+            </p>
+        </div>
+    </section>
+
+    <!-- Configuratore interattivo Gift Card -->
+    <section class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-gradient-to-br from-[#FFE9ED] via-[#FEF7ED] to-[#F9D2A9]/65 rounded-3xl p-8 sm:p-12 border border-[#D9B6BC]/60 shadow-lg reveal">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+
+                    <div class="lg:col-span-6 space-y-5">
+                        <h2 class="font-editorial text-3xl sm:text-4xl font-medium text-[#232121]">Personalizza la tua Gift Card</h2>
+
+                        <div class="space-y-4">
+                            <div>
+                                <label class="block text-xs font-semibold uppercase tracking-wider text-[#232121]/75 mb-2">1. Scegli un percorso o un importo libero</label>
+                                <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
+                                    <button type="button" onclick="setGiftCard('singola', 'Consulenza Singola', '60€')" class="gift-tier-btn py-2.5 px-3 rounded-xl border-2 border-[#F28F4B] bg-[#F28F4B] text-white text-xs font-semibold transition-all">60€ • Singola</button>
+                                    <button type="button" onclick="setGiftCard('mese1', 'Percorso 1 Mese', '119€')" class="gift-tier-btn py-2.5 px-3 rounded-xl border border-[#D9B6BC]/70 bg-white text-[#232121] text-xs font-semibold hover:border-[#F28F4B] transition-all">119€ • 1 Mese</button>
+                                    <button type="button" onclick="setGiftCard('mesi2', 'Percorso 2 Mesi', '199€')" class="gift-tier-btn py-2.5 px-3 rounded-xl border border-[#D9B6BC]/70 bg-white text-[#232121] text-xs font-semibold hover:border-[#F28F4B] transition-all">199€ • 2 Mesi</button>
+                                    <button type="button" onclick="setGiftCard('grandiCambiamenti', 'Percorso Grandi Cambiamenti', '149€')" class="gift-tier-btn py-2.5 px-3 rounded-xl border border-[#D9B6BC]/70 bg-white text-[#232121] text-xs font-semibold hover:border-[#F28F4B] transition-all">149€ • Cambiamenti</button>
+                                    <button type="button" onclick="setGiftCard('custom', 'Buono Importo Libero', '50€')" class="gift-tier-btn col-span-2 py-2.5 px-3 rounded-xl border border-[#D9B6BC]/70 bg-white text-[#232121] text-xs font-semibold hover:border-[#F28F4B] transition-all">✨ Importo libero a scelta</button>
+                                </div>
+                            </div>
+
+                            <div id="custom-amount-wrap" class="hidden">
+                                <label for="gift-custom-amount" class="block text-xs font-medium text-[#232121]/75 mb-1">Inserisci l’importo desiderato (€)</label>
+                                <input type="number" id="gift-custom-amount" min="20" max="500" value="50" oninput="updateCustomAmount()" class="w-full px-4 py-2.5 rounded-xl bg-white border border-[#D9B6BC]/70 text-sm text-black focus:outline-none focus:border-[#F28F4B]">
+                            </div>
+
+                            <div>
+                                <label for="gift-recipient-input" class="block text-xs font-medium text-[#232121]/75 mb-1">2. Per chi è il regalo? (Opzionale)</label>
+                                <input type="text" id="gift-recipient-input" oninput="updateGiftPreview()" placeholder="Es. Giulia & il piccolo Milo" class="w-full px-4 py-3 rounded-xl bg-white border border-[#D9B6BC]/70 text-sm text-black focus:outline-none focus:border-[#F28F4B]">
+                            </div>
+
+                            <button onclick="requestGiftCard()" class="w-full py-3.5 px-6 rounded-2xl bg-[#F28F4B] hover:bg-[#232121] text-white font-semibold text-sm sm:text-base transition-all flex items-center justify-center gap-2 shadow-md">
+                                <i class="ph-bold ph-gift text-lg"></i><span>Richiedi questa Gift Card</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Anteprima Voucher -->
+                    <div class="lg:col-span-6">
+                        <div class="gift-voucher-card relative mx-auto max-w-md rounded-3xl p-8 bg-[#260C09] text-white shadow-2xl border border-[#F28F4B]/50 overflow-hidden">
+                            <div class="absolute -right-12 -bottom-12 w-48 h-48 rounded-full bg-[#F28F4B]/25 blur-2xl"></div>
+                            <div class="flex items-center justify-between border-b border-white/15 pb-5">
+                                <div class="flex items-center gap-2.5">
+                                    <img src="assets/logo-trasparente.png" alt="Logo Feeling Felino" class="h-12 w-auto object-contain shrink-0">
+                                    <div>
+                                        <img src="assets/logo-scritta.png" alt="Feeling Felino" class="h-6 w-auto object-contain mb-1">
+                                        <span class="text-[10px] uppercase tracking-widest text-white/65 block">Gift Voucher Ufficiale</span>
+                                    </div>
+                                </div>
+                                <span id="gift-preview-amount" class="font-editorial text-4xl font-medium text-[#F9D2A9]">60€</span>
+                            </div>
+                            <div class="py-6 space-y-2">
+                                <span class="text-[11px] uppercase tracking-widest text-white/65">Buono Regalo</span>
+                                <h3 id="gift-preview-title" class="font-editorial text-3xl font-normal text-white">Consulenza Singola</h3>
+                                <p class="text-xs text-white/80 pt-1">
+                                    Dedicato a: <strong id="gift-preview-recipient" class="text-[#F9D2A9] font-semibold">Chi ama profondamente il proprio gatto</strong>
+                                </p>
+                            </div>
+                            <div class="pt-4 border-t border-white/15 flex items-center justify-between text-[11px] text-white/65">
+                                <span>Daniela Tartarini • Consulente SIUA</span>
+                                <span>Validità 12 mesi</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Come funziona in 3 passi (da feelingfelino.it) -->
+            <div class="mt-14 grid grid-cols-1 md:grid-cols-3 gap-6 reveal">
+                <div class="bg-[#FEF7ED] p-6 rounded-2xl border border-[#D9B6BC]/45">
+                    <i class="ph-duotone ph-envelope-open text-3xl text-[#F28F4B] mb-3"></i>
+                    <h3 class="font-editorial text-xl font-medium text-[#232121]">Buono digitale con codice</h3>
+                    <p class="text-sm text-[#232121]/75 mt-1.5 leading-relaxed">Dopo la conferma ricevi via email il buono regalo personalizzato con codice univoco, pronto da stampare o inoltrare.</p>
+                </div>
+                <div class="bg-[#FEF7ED] p-6 rounded-2xl border border-[#D9B6BC]/45">
+                    <i class="ph-duotone ph-calendar-heart text-3xl text-[#F28F4B] mb-3"></i>
+                    <h3 class="font-editorial text-xl font-medium text-[#232121]">Massima libertà di scelta</h3>
+                    <p class="text-sm text-[#232121]/75 mt-1.5 leading-relaxed">Chi riceve la Gift Card sceglie giorno e ora della consulenza e, se sceglie un percorso di valore superiore, può integrare facilmente la differenza.</p>
+                </div>
+                <div class="bg-[#FEF7ED] p-6 rounded-2xl border border-[#D9B6BC]/45">
+                    <i class="ph-duotone ph-clock-countdown text-3xl text-[#F28F4B] mb-3"></i>
+                    <h3 class="font-editorial text-xl font-medium text-[#232121]">Validità 12 mesi</h3>
+                    <p class="text-sm text-[#232121]/75 mt-1.5 leading-relaxed">Il buono ha validità di un anno intero dalla data di emissione, per prenotare senza fretta nel momento più utile.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer compatto -->
+    <footer class="bg-[#260C09] text-white/90 py-7 border-t border-[#615F5F]">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col lg:flex-row items-center justify-between gap-5 pb-4 border-b border-white/15">
+                <div class="flex items-center gap-2">
+                    <a href="https://www.instagram.com/feeling_felino/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="w-8 h-8 rounded-full bg-white/10 hover:bg-[#F28F4B] text-white flex items-center justify-center transition-colors"><i class="ph-bold ph-instagram-logo text-base"></i></a>
+                    <a href="https://www.tiktok.com/@feeling_felino" target="_blank" rel="noopener noreferrer" aria-label="TikTok" class="w-8 h-8 rounded-full bg-white/10 hover:bg-[#F28F4B] text-white flex items-center justify-center transition-colors"><i class="ph-bold ph-tiktok-logo text-base"></i></a>
+                    <a href="https://www.youtube.com/@FeelingFelino-CRF" target="_blank" rel="noopener noreferrer" aria-label="YouTube" class="w-8 h-8 rounded-full bg-white/10 hover:bg-[#F28F4B] text-white flex items-center justify-center transition-colors"><i class="ph-bold ph-youtube-logo text-base"></i></a>
+                    <a href="https://www.amazon.it/shop/feeling_felino" target="_blank" rel="noopener noreferrer" aria-label="Vetrina Amazon" class="w-8 h-8 rounded-full bg-white/10 hover:bg-[#F28F4B] text-white flex items-center justify-center transition-colors"><i class="ph-bold ph-storefront text-base"></i></a>
+                    <a href="https://payhip.com/FeelingFelino" target="_blank" rel="noopener noreferrer" data-guides-shop aria-label="Guide" title="Guide" class="w-8 h-8 rounded-full bg-white/10 hover:bg-[#F28F4B] text-white flex items-center justify-center transition-colors"><i class="ph-bold ph-book-open-text text-base"></i></a>
+                    <a href="mailto:info@feelingfelino.it" aria-label="Email" class="w-8 h-8 rounded-full bg-white/10 hover:bg-[#F28F4B] text-white flex items-center justify-center transition-colors"><i class="ph-bold ph-envelope-simple text-base"></i></a>
+                </div>
+                <nav aria-label="Navigazione footer" class="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-xs sm:text-sm text-white/80">
+                    <a href="index.html" class="hover:text-[#F28F4B] transition-colors">Home</a>
+                    <a href="chi-sono.html" class="hover:text-[#F28F4B] transition-colors">Chi sono</a>
+                    <a href="percorsi.html" class="hover:text-[#F28F4B] transition-colors">Percorsi</a>
+                    <a href="guide.html" class="hover:text-[#F28F4B] transition-colors">Guide</a>
+                    <a href="gift-card.html" class="text-[#F28F4B] font-semibold">Gift Card</a>
+                    <a href="blog.html" class="hover:text-[#F28F4B] transition-colors">Blog</a>
+                    <a href="contatti.html" class="hover:text-[#F28F4B] transition-colors">Contatti</a>
+                </nav>
+                <div class="flex flex-wrap items-center justify-center gap-3 text-xs text-white/75">
+                    <button onclick="openTermsModal()" class="underline hover:text-[#F28F4B]">Termini</button>
+                    <span>•</span>
+                    <button onclick="openPrivacyPolicy()" class="underline hover:text-[#F28F4B]">Privacy Policy</button>
+                    <span>•</span>
+                    <button onclick="openCookiePolicy()" class="underline hover:text-[#F28F4B]">Cookie Policy</button>
+                </div>
+            </div>
+            <div class="pt-3.5 text-center text-xs text-white/65">
+                Copyright © 2026 Daniela Tartarini – Consulente della Relazione Felina® SIUA – P.Iva: 04283621201 – <a href="mailto:info@feelingfelino.it" class="underline hover:text-[#F28F4B]">info@feelingfelino.it</a>
+                <p class="text-[11px] text-white/50 mt-1">In qualità di Affiliato Amazon io ricevo un guadagno dagli acquisti idonei.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        let selectedGiftKey = 'singola';
+        let selectedGiftTitle = 'Consulenza Singola';
+        let selectedGiftPrice = '60€';
+
+        function setGiftCard(planKey, title, price) {
+            selectedGiftKey = planKey;
+            selectedGiftTitle = title;
+            const customWrap = document.getElementById('custom-amount-wrap');
+            if (planKey === 'custom') {
+                customWrap.classList.remove('hidden');
+                const customVal = document.getElementById('gift-custom-amount').value || '50';
+                selectedGiftPrice = customVal + '€';
+            } else {
+                customWrap.classList.add('hidden');
+                selectedGiftPrice = price;
+            }
+
+            const titleEl = document.getElementById('gift-preview-title');
+            const amountEl = document.getElementById('gift-preview-amount');
+            titleEl.textContent = selectedGiftTitle;
+            amountEl.textContent = selectedGiftPrice;
+            triggerAnim(titleEl, 'animate-swap');
+            triggerAnim(amountEl, 'animate-pop');
+
+            document.querySelectorAll('.gift-tier-btn').forEach((btn) => {
+                const isSelected = (planKey === 'custom' && btn.textContent.includes('Importo libero')) ||
+                                   (planKey !== 'custom' && btn.textContent.includes(price));
+                btn.className = isSelected
+                    ? `gift-tier-btn ${planKey === 'custom' ? 'col-span-2 ' : ''}py-2.5 px-3 rounded-xl border-2 border-[#F28F4B] bg-[#F28F4B] text-white text-xs font-semibold transition-all`
+                    : `gift-tier-btn ${btn.textContent.includes('Importo libero') ? 'col-span-2 ' : ''}py-2.5 px-3 rounded-xl border border-[#D9B6BC]/70 bg-white text-[#232121] text-xs font-semibold hover:border-[#F28F4B] transition-all`;
+            });
+        }
+
+        function updateCustomAmount() {
+            const val = document.getElementById('gift-custom-amount').value || '50';
+            selectedGiftPrice = val + '€';
+            document.getElementById('gift-preview-amount').textContent = selectedGiftPrice;
+        }
+
+        function updateGiftPreview() {
+            const val = document.getElementById('gift-recipient-input').value.trim();
+            document.getElementById('gift-preview-recipient').textContent = val || 'Chi ama profondamente il proprio gatto';
+        }
+
+        function requestGiftCard() {
+            const stripeLink = SITE_CONFIG.stripeGiftLinks[selectedGiftKey];
+            if (stripeLink) {
+                window.open(stripeLink, '_blank', 'noopener,noreferrer');
+                return;
+            }
+            const recipient = document.getElementById('gift-recipient-input').value.trim();
+            const params = new URLSearchParams({
+                tipo: 'gift-card',
+                pacchetto: `${selectedGiftTitle} (${selectedGiftPrice})`,
+                dedica: recipient
+            });
+            window.location.href = `contatti.html?${params.toString()}`;
+        }
+    </script>
+</body>
+</html>

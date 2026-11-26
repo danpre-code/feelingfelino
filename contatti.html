@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="it" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contatti | Scrivimi per una Consulenza Felina | Feeling Felino</title>
+    <meta name="description" content="Contatta Daniela Tartarini – Feeling Felino per informazioni sui percorsi di consulenza felina online in tutta Italia o per richiedere una Gift Card.">
+    <link rel="canonical" href="https://www.feelingfelino.it/contatti/">
+    <link rel="icon" type="image/png" href="assets/logo-trasparente.png">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..600&family=Fredoka:wght@300..600&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <link href="https://assets.calendly.com/assets/external/widget.css" rel="stylesheet">
+    <script src="https://assets.calendly.com/assets/external/widget.js" type="text/javascript" async></script>
+    <link rel="stylesheet" href="assets/site.css?v=3">
+    <script src="assets/site.js?v=3" defer></script>
+</head>
+<body class="antialiased selection:bg-[#F28F4B] selection:text-white">
+
+    <div id="scroll-progress" class="fixed top-0 left-0 h-1 bg-[#F28F4B] z-[60] transition-all duration-100" style="width: 0%;"></div>
+    <div id="cursor-ring"></div>
+
+    <!-- Header -->
+    <header id="main-header" class="relative z-50 glass-header">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between lg:grid lg:grid-cols-[1fr_auto_1fr] lg:items-center lg:gap-8 xl:gap-12 h-20 lg:h-24">
+                <nav class="hidden lg:flex items-center justify-end space-x-6 xl:space-x-7 text-sm font-medium tracking-wide text-[#232121] whitespace-nowrap">
+                    <a href="index.html" class="hover:text-black transition-colors py-2 relative group">Home<span class="absolute bottom-0 left-0 w-0 h-[3px] bg-black transition-all duration-300 group-hover:w-full"></span></a>
+                    <a href="chi-sono.html" class="hover:text-black transition-colors py-2 relative group">Chi sono<span class="absolute bottom-0 left-0 w-0 h-[3px] bg-black transition-all duration-300 group-hover:w-full"></span></a>
+                    <a href="percorsi.html" class="hover:text-black transition-colors py-2 relative group">Percorsi<span class="absolute bottom-0 left-0 w-0 h-[3px] bg-black transition-all duration-300 group-hover:w-full"></span></a>
+                </nav>
+                <a href="index.html" aria-label="Feeling Felino - Home" class="flex flex-col items-center justify-center group focus:outline-none py-1">
+                    <img src="assets/logo-trasparente.png" alt="Logo Feeling Felino" class="h-14 sm:h-16 lg:h-[74px] w-auto object-contain group-hover:scale-105 transition-transform duration-300">
+                    <img src="assets/logo-scritta.png" alt="" aria-hidden="true" class="h-6 sm:h-7 lg:h-8 -mt-2.5 sm:-mt-3 lg:-mt-3.5 w-auto object-contain">
+                    <span class="sr-only">Feeling Felino</span>
+                </a>
+                <nav class="hidden lg:flex items-center justify-start space-x-5 xl:space-x-6 text-sm font-medium tracking-wide text-[#232121] whitespace-nowrap">
+                    <a href="guide.html" class="hover:text-black transition-colors py-2 relative group">Guide<span class="absolute bottom-0 left-0 w-0 h-[3px] bg-black transition-all duration-300 group-hover:w-full"></span></a>
+                    <a href="gift-card.html" class="hover:text-black transition-colors py-2 relative group">Gift Card<span class="absolute bottom-0 left-0 w-0 h-[3px] bg-black transition-all duration-300 group-hover:w-full"></span></a>
+                    <a href="blog.html" class="hover:text-black transition-colors py-2 relative group">Blog<span class="absolute bottom-0 left-0 w-0 h-[3px] bg-black transition-all duration-300 group-hover:w-full"></span></a>
+                    <a href="contatti.html" aria-current="page" class="text-black font-semibold py-2 relative group">Contatti<span class="absolute bottom-0 left-0 w-full h-[3px] bg-black"></span></a>
+                </nav>
+                <div class="flex items-center gap-2 lg:hidden">
+                    <button id="mobile-menu-btn" aria-label="Apri menu" class="p-2.5 rounded-xl bg-white/80 text-[#232121] border border-[#D9B6BC]/40"><i class="ph-bold ph-list text-2xl"></i></button>
+                </div>
+            </div>
+        </div>
+        <div id="mobile-menu" class="hidden lg:hidden bg-white border-t-2 border-[#F28F4B] border-b border-[#D9B6BC]/40 px-6 pt-3 pb-6 space-y-3 shadow-xl">
+            <div class="grid grid-cols-2 gap-2 pt-2">
+                <a href="index.html" class="mobile-link px-4 py-3 rounded-xl bg-[#FEF7ED] text-[#232121] font-medium text-sm flex items-center gap-2"><i class="ph ph-house text-[#F28F4B]"></i> Home</a>
+                <a href="chi-sono.html" class="mobile-link px-4 py-3 rounded-xl bg-[#FEF7ED] text-[#232121] font-medium text-sm flex items-center gap-2"><i class="ph ph-user-circle text-[#F28F4B]"></i> Chi sono</a>
+                <a href="percorsi.html" class="mobile-link px-4 py-3 rounded-xl bg-[#FEF7ED] text-[#232121] font-medium text-sm flex items-center gap-2"><i class="ph ph-chats-circle text-[#F28F4B]"></i> Percorsi</a>
+                <a href="guide.html" class="mobile-link px-4 py-3 rounded-xl bg-[#FEF7ED] text-[#232121] font-medium text-sm flex items-center gap-2"><i class="ph ph-book-open-text text-[#F28F4B]"></i> Guide</a>
+                <a href="gift-card.html" class="mobile-link px-4 py-3 rounded-xl bg-[#FEF7ED] text-[#232121] font-medium text-sm flex items-center gap-2"><i class="ph ph-gift text-[#F28F4B]"></i> Gift Card</a>
+                <a href="blog.html" class="mobile-link px-4 py-3 rounded-xl bg-[#FEF7ED] text-[#232121] font-medium text-sm flex items-center gap-2"><i class="ph ph-article text-[#F28F4B]"></i> Blog</a>
+                <a href="contatti.html" class="mobile-link col-span-2 px-4 py-3 rounded-xl bg-[#FFE9ED] text-[#232121] font-semibold text-sm flex items-center justify-center gap-2"><i class="ph-fill ph-envelope-simple text-[#F28F4B]"></i> Contatti</a>
+            </div>
+            <a href="percorsi.html" class="mobile-link block w-full text-center bg-[#F28F4B] hover:bg-[#232121] text-white py-3.5 rounded-xl font-semibold text-sm shadow-sm transition-colors">
+                Prenota una Consulenza
+            </a>
+        </div>
+    </header>
+
+    <!-- Page Hero -->
+    <section class="hero-feeling-bg relative -mt-20 lg:-mt-24 pt-28 pb-16 lg:pt-36 lg:pb-20 overflow-hidden">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-4 reveal active">
+            <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white text-xs font-semibold uppercase tracking-widest text-[#F28F4B] border border-[#D9B6BC]/50 shadow-sm">
+                Contatti
+            </span>
+            <h1 class="font-editorial text-4xl sm:text-5xl lg:text-6xl font-normal text-[#232121] leading-tight">
+                Contattami! <span class="italic font-light text-[#F28F4B]">Parliamo del tuo gatto.</span>
+            </h1>
+            <p class="text-base sm:text-lg text-black/80 max-w-2xl mx-auto leading-relaxed">
+                Hai un dubbio su quale percorso scegliere o desideri informazioni su una Gift Card? Scrivimi qui sotto: ti rispondo entro 24/48 ore lavorative.
+            </p>
+        </div>
+    </section>
+
+    <!-- Contatti & Modulo -->
+    <section class="py-20 bg-[#F9D2A9]">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start reveal">
+
+                <!-- Colonna sinistra: Info & Social -->
+                <div class="lg:col-span-5 space-y-4">
+                    <a href="mailto:info@feelingfelino.it" class="card-hover flex items-center gap-4 p-4 rounded-2xl bg-white hover:bg-[#FFE9ED] transition-colors border border-[#E2C7CC]">
+                        <div class="w-12 h-12 rounded-xl bg-[#FFE9ED] text-[#F28F4B] flex items-center justify-center shrink-0">
+                            <i class="ph-duotone ph-envelope-simple text-2xl"></i>
+                        </div>
+                        <div>
+                            <span class="text-xs text-[#232121]/70 block">Scrivimi via Email</span>
+                            <strong class="text-sm sm:text-base text-[#232121] font-semibold">info@feelingfelino.it</strong>
+                        </div>
+                    </a>
+
+                    <div class="card-hover flex items-center gap-4 p-4 rounded-2xl bg-white border border-[#E2C7CC]">
+                        <div class="w-12 h-12 rounded-xl bg-[#B2B8A3]/45 text-[#232121] flex items-center justify-center shrink-0">
+                            <i class="ph-duotone ph-video-camera text-2xl"></i>
+                        </div>
+                        <div>
+                            <span class="text-xs text-[#232121]/70 block">Modalità Consulenze</span>
+                            <strong class="text-sm sm:text-base text-[#232121] font-semibold">Online in tutta Italia</strong>
+                        </div>
+                    </div>
+
+                    <a href="https://www.instagram.com/feeling_felino/" target="_blank" rel="noopener noreferrer" class="card-hover flex items-center gap-4 p-4 rounded-2xl bg-white hover:bg-[#FFE9ED] transition-colors border border-[#E2C7CC] group">
+                        <div class="w-12 h-12 rounded-xl bg-[#F28F4B]/15 text-[#F28F4B] flex items-center justify-center shrink-0">
+                            <i class="ph-duotone ph-instagram-logo text-2xl"></i>
+                        </div>
+                        <div class="flex-1">
+                            <span class="text-xs text-[#232121]/70 block">Seguimi su Instagram</span>
+                            <strong class="text-sm sm:text-base text-[#232121] font-semibold">@feeling_felino • Consigli sul comportamento felino</strong>
+                        </div>
+                        <i class="ph-bold ph-arrow-up-right text-[#F28F4B]"></i>
+                    </a>
+
+                    <div class="grid grid-cols-2 gap-3">
+                        <a href="https://www.tiktok.com/@feeling_felino" target="_blank" rel="noopener noreferrer" class="card-hover flex items-center gap-3 p-4 rounded-2xl bg-white hover:bg-[#FFE9ED] transition-colors border border-[#E2C7CC]">
+                            <i class="ph-bold ph-tiktok-logo text-xl text-[#F28F4B]"></i>
+                            <span class="text-xs font-semibold text-[#232121]">TikTok</span>
+                        </a>
+                        <a href="https://www.youtube.com/@FeelingFelino-CRF" target="_blank" rel="noopener noreferrer" class="card-hover flex items-center gap-3 p-4 rounded-2xl bg-white hover:bg-[#FFE9ED] transition-colors border border-[#E2C7CC]">
+                            <i class="ph-bold ph-youtube-logo text-xl text-[#F28F4B]"></i>
+                            <span class="text-xs font-semibold text-[#232121]">YouTube</span>
+                        </a>
+                    </div>
+
+                    <p class="text-xs text-black/75 pt-2">
+                        Vuoi prenotare subito data e ora della tua consulenza? Vai direttamente alla pagina <a href="percorsi.html" class="underline text-[#F28F4B] font-semibold">Percorsi</a>.
+                    </p>
+                </div>
+
+                <!-- Colonna destra: Modulo Contatti Rosa Cipria #FFE9ED -->
+                <div class="lg:col-span-7 bg-[#FFE9ED] rounded-[25px] p-8 sm:p-10 border border-[#D9B6BC]/60 shadow-lg">
+                    <form id="contact-form" onsubmit="handleContactSubmit(event)" class="space-y-5">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                            <div>
+                                <label for="contact-name" class="block text-xs font-semibold uppercase tracking-wider text-black mb-2">Il tuo Nome e Cognome *</label>
+                                <input type="text" name="name" id="contact-name" required placeholder="Es. Sara Rossi" class="w-full px-4 py-3.5 rounded-xl bg-white border border-[#D9B6BC]/60 text-sm text-black focus:outline-none focus:border-[#F28F4B]">
+                            </div>
+                            <div>
+                                <label for="contact-email" class="block text-xs font-semibold uppercase tracking-wider text-black mb-2">La tua Email *</label>
+                                <input type="email" name="email" id="contact-email" required placeholder="sara@esempio.it" class="w-full px-4 py-3.5 rounded-xl bg-white border border-[#D9B6BC]/60 text-sm text-black focus:outline-none focus:border-[#F28F4B]">
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                            <div>
+                                <label for="contact-catname" class="block text-xs font-semibold uppercase tracking-wider text-black mb-2">Nome del Gatto (o dei Gatti)</label>
+                                <input type="text" name="catname" id="contact-catname" placeholder="Es. Oliver e Luna" class="w-full px-4 py-3.5 rounded-xl bg-white border border-[#D9B6BC]/60 text-sm text-black focus:outline-none focus:border-[#F28F4B]">
+                            </div>
+                            <div>
+                                <label for="contact-package" class="block text-xs font-semibold uppercase tracking-wider text-black mb-2">Percorso di Interesse</label>
+                                <select name="package" id="contact-package" class="w-full px-4 py-3.5 rounded-xl bg-white border border-[#D9B6BC]/60 text-sm text-black focus:outline-none focus:border-[#F28F4B]">
+                                    <option value="Non sono sicuro/a - Vorrei un consiglio">Non sono sicuro/a (Vorrei un consiglio)</option>
+                                    <option value="Consulenza Singola (60€)">Consulenza Singola (60€)</option>
+                                    <option value="Percorso 1 Mese (119€)">Percorso 1 Mese (119€)</option>
+                                    <option value="Percorso 2 Mesi (199€)">Percorso 2 Mesi (199€)</option>
+                                    <option value="Percorso Grandi Cambiamenti (149€)">Percorso Grandi Cambiamenti (149€)</option>
+                                    <option value="Guide Pratiche PDF Feeling Felino">Guide Pratiche PDF</option>
+                                    <option value="Gift Card Feeling Felino">Acquisto Gift Card</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="contact-message" class="block text-xs font-semibold uppercase tracking-wider text-black mb-2">Raccontami brevemente di voi *</label>
+                            <textarea name="message" id="contact-message" rows="4" required placeholder="Descrivi brevemente l'età del gatto, la composizione familiare e il motivo per cui desideri contattarmi..." class="w-full px-4 py-3.5 rounded-xl bg-white border border-[#D9B6BC]/60 text-sm text-black focus:outline-none focus:border-[#F28F4B]"></textarea>
+                        </div>
+
+                        <div class="flex items-start gap-3">
+                            <input type="checkbox" id="privacy-check" required class="mt-1 accent-[#F28F4B] w-4 h-4 rounded cursor-pointer">
+                            <label for="privacy-check" class="text-xs text-black/80 leading-relaxed">
+                                Ho letto e accetto la <button type="button" onclick="openPrivacyPolicy()" class="underline text-[#F28F4B] font-semibold">Privacy Policy</button> e i <button type="button" onclick="openTermsModal()" class="underline text-[#F28F4B] font-semibold">Termini e Condizioni</button> (GDPR).
+                            </label>
+                        </div>
+
+                        <button type="submit" id="contact-submit-btn" class="w-full py-4 px-8 rounded-2xl bg-white hover:bg-[#F28F4B] text-black hover:text-white border border-[#232121]/20 hover:border-[#F28F4B] font-semibold text-base shadow-md transition-all flex items-center justify-center gap-2 group">
+                            <span>Invia Messaggio a Daniela</span>
+                            <i class="ph-bold ph-paper-plane-right group-hover:translate-x-1 transition-transform"></i>
+                        </button>
+
+                        <div id="contact-success-box" class="hidden p-4 rounded-2xl bg-white border border-[#28A745] text-[#232121] text-sm">
+                            <div class="flex items-center gap-2 font-semibold text-[#232121]">
+                                <i class="ph-fill ph-check-circle text-xl text-[#28A745]"></i>
+                                <span id="contact-success-title">Richiesta inviata con successo!</span>
+                            </div>
+                            <p id="contact-success-desc" class="text-xs text-[#232121]/75 mt-1">Grazie per avermi scritto. Ti risponderò entro 24/48 ore lavorative.</p>
+                        </div>
+                    </form>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer compatto -->
+    <footer class="bg-[#260C09] text-white/90 py-7 border-t border-[#615F5F]">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col lg:flex-row items-center justify-between gap-5 pb-4 border-b border-white/15">
+                <div class="flex items-center gap-2">
+                    <a href="https://www.instagram.com/feeling_felino/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="w-8 h-8 rounded-full bg-white/10 hover:bg-[#F28F4B] text-white flex items-center justify-center transition-colors"><i class="ph-bold ph-instagram-logo text-base"></i></a>
+                    <a href="https://www.tiktok.com/@feeling_felino" target="_blank" rel="noopener noreferrer" aria-label="TikTok" class="w-8 h-8 rounded-full bg-white/10 hover:bg-[#F28F4B] text-white flex items-center justify-center transition-colors"><i class="ph-bold ph-tiktok-logo text-base"></i></a>
+                    <a href="https://www.youtube.com/@FeelingFelino-CRF" target="_blank" rel="noopener noreferrer" aria-label="YouTube" class="w-8 h-8 rounded-full bg-white/10 hover:bg-[#F28F4B] text-white flex items-center justify-center transition-colors"><i class="ph-bold ph-youtube-logo text-base"></i></a>
+                    <a href="https://www.amazon.it/shop/feeling_felino" target="_blank" rel="noopener noreferrer" aria-label="Vetrina Amazon" class="w-8 h-8 rounded-full bg-white/10 hover:bg-[#F28F4B] text-white flex items-center justify-center transition-colors"><i class="ph-bold ph-storefront text-base"></i></a>
+                    <a href="https://payhip.com/FeelingFelino" target="_blank" rel="noopener noreferrer" data-guides-shop aria-label="Guide" title="Guide" class="w-8 h-8 rounded-full bg-white/10 hover:bg-[#F28F4B] text-white flex items-center justify-center transition-colors"><i class="ph-bold ph-book-open-text text-base"></i></a>
+                    <a href="mailto:info@feelingfelino.it" aria-label="Email" class="w-8 h-8 rounded-full bg-white/10 hover:bg-[#F28F4B] text-white flex items-center justify-center transition-colors"><i class="ph-bold ph-envelope-simple text-base"></i></a>
+                </div>
+                <nav aria-label="Navigazione footer" class="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-xs sm:text-sm text-white/80">
+                    <a href="index.html" class="hover:text-[#F28F4B] transition-colors">Home</a>
+                    <a href="chi-sono.html" class="hover:text-[#F28F4B] transition-colors">Chi sono</a>
+                    <a href="percorsi.html" class="hover:text-[#F28F4B] transition-colors">Percorsi</a>
+                    <a href="guide.html" class="hover:text-[#F28F4B] transition-colors">Guide</a>
+                    <a href="gift-card.html" class="hover:text-[#F28F4B] transition-colors">Gift Card</a>
+                    <a href="blog.html" class="hover:text-[#F28F4B] transition-colors">Blog</a>
+                    <a href="contatti.html" class="text-[#F28F4B] font-semibold">Contatti</a>
+                </nav>
+                <div class="flex flex-wrap items-center justify-center gap-3 text-xs text-white/75">
+                    <button onclick="openTermsModal()" class="underline hover:text-[#F28F4B]">Termini</button>
+                    <span>•</span>
+                    <button onclick="openPrivacyPolicy()" class="underline hover:text-[#F28F4B]">Privacy Policy</button>
+                    <span>•</span>
+                    <button onclick="openCookiePolicy()" class="underline hover:text-[#F28F4B]">Cookie Policy</button>
+                </div>
+            </div>
+            <div class="pt-3.5 text-center text-xs text-white/65">
+                Copyright © 2026 Daniela Tartarini – Consulente della Relazione Felina® SIUA – P.Iva: 04283621201 – <a href="mailto:info@feelingfelino.it" class="underline hover:text-[#F28F4B]">info@feelingfelino.it</a>
+                <p class="text-[11px] text-white/50 mt-1">In qualità di Affiliato Amazon io ricevo un guadagno dagli acquisti idonei.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Precompilazione automatica se l'utente arriva da Gift Card o Guide -->
+    <script>
+        window.addEventListener('DOMContentLoaded', () => {
+            const params = new URLSearchParams(window.location.search);
+            const tipo = params.get('tipo');
+            const selectEl = document.getElementById('contact-package');
+            const msgEl = document.getElementById('contact-message');
+            if (tipo === 'gift-card') {
+                const pkg = params.get('pacchetto') || 'Gift Card';
+                const dedica = params.get('dedica') || '';
+                if (selectEl) selectEl.value = 'Gift Card Feeling Felino';
+                if (msgEl) msgEl.value = `Ciao Daniela, vorrei richiedere una Gift Card per "${pkg}"${dedica ? ' dedicata a ' + dedica : ''}. Potresti indicarmi come procedere?`;
+            } else if (tipo === 'acquisto-guida') {
+                const titolo = params.get('titolo');
+                if (selectEl) selectEl.value = 'Guide Pratiche PDF Feeling Felino';
+                if (msgEl) msgEl.value = titolo
+                    ? `Ciao Daniela, vorrei informazioni su "${titolo}" in formato PDF. Potresti indicarmi come riceverla?`
+                    : `Ciao Daniela, vorrei sapere quali Guide Pratiche PDF di Feeling Felino sono disponibili al momento e come posso acquistarle!`;
+            } else if (tipo === 'quiz') {
+                let pkg = params.get('pacchetto') || '';
+                let msg = params.get('messaggio') || '';
+                if (!pkg || !msg) {
+                    try {
+                        const saved = JSON.parse(sessionStorage.getItem('ff_quiz_contact_prefill') || 'null');
+                        if (saved) {
+                            pkg = pkg || saved.pacchetto || '';
+                            msg = msg || saved.messaggio || '';
+                        }
+                    } catch {
+                        // Ignora errori sessionStorage
+                    }
+                }
+                if (selectEl && pkg) selectEl.value = pkg;
+                if (msgEl && msg) msgEl.value = msg;
+                try { sessionStorage.removeItem('ff_quiz_contact_prefill'); } catch {}
+                const formEl = document.getElementById('contact-form');
+                if (formEl) {
+                    setTimeout(() => {
+                        formEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    }, 150);
+                }
+            }
+        });
+    </script>
+</body>
+</html>
