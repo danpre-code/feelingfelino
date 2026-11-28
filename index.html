@@ -44,7 +44,7 @@
 
     <!-- Stile condiviso -->
     <link rel="stylesheet" href="assets/site.css?v=5">
-    <script src="assets/site.js?v=10" defer></script>
+    <script src="assets/site.js?v=12" defer></script>
 </head>
 <body class="bg-[#FEF7ED] antialiased selection:bg-[#F28F4B] selection:text-white">
 
@@ -723,16 +723,16 @@
 
                 <!-- Colonna sinistra: Foto compatta + Video Presentazione + Bottone Chi sono -->
                 <div class="flex flex-col justify-between gap-4 reveal">
-                    <div class="relative rounded-[28px] overflow-hidden border-4 border-[#F9D2A9] shadow-lg bg-white aspect-[4/3.4] lg:aspect-auto lg:flex-1 min-h-[260px] group w-full">
+                    <a href="chi-sono.html" aria-label="Scopri chi sono – Daniela Tartarini" class="block relative rounded-[28px] overflow-hidden border-4 border-[#F9D2A9] shadow-lg bg-white aspect-[4/3.4] lg:aspect-auto lg:flex-1 min-h-[260px] group w-full">
                         <img src="assets/hero-daniela-gatto.webp"
                              data-asset-base="hero-daniela-gatto"
                              onerror="resolveAssetFallback(this)"
                              alt="Daniela Tartarini sorridente insieme a un gatto rosso"
                              class="w-full h-full lg:absolute lg:inset-0 object-cover object-[50%_18%] group-hover:scale-105 transition-transform duration-700">
-                    </div>
+                    </a>
 
                     <div class="grid grid-cols-1 sm:grid-cols-12 gap-3 items-stretch">
-                        <button type="button" onclick="openVideoModal()" class="sm:col-span-8 card-hover bg-white px-5 py-4 rounded-2xl border border-[#D9B6BC]/50 shadow-sm flex items-center justify-between gap-3 text-left group">
+                        <a href="https://www.youtube.com/watch?v=CVjWHjtMBqQ&amp;list=PLYisIkvNudaz82Pf_74MyXNMBY1Is50hL&amp;index=1" target="_blank" rel="noopener noreferrer" data-video-interview-link onclick="return handleVideoInterviewClick(event)" class="sm:col-span-8 card-hover bg-white px-5 py-4 rounded-2xl border border-[#D9B6BC]/50 shadow-sm flex items-center justify-between gap-3 text-left group">
                             <div>
                                 <span class="text-[10px] font-semibold uppercase tracking-wider text-[#232121]/65 block">Video Presentazione</span>
                                 <span class="font-editorial text-lg font-medium text-[#F28F4B] leading-snug block">Guarda la mia intervista</span>
@@ -740,7 +740,7 @@
                             <span class="pulse-ring w-12 h-12 rounded-xl bg-[#F28F4B] group-hover:bg-[#232121] text-white flex items-center justify-center shrink-0 transition-all group-hover:scale-105">
                                 <i class="ph-fill ph-play text-xl"></i>
                             </span>
-                        </button>
+                        </a>
 
                         <a href="chi-sono.html" class="sm:col-span-4 card-hover bg-[#F28F4B] hover:bg-[#232121] text-white px-5 py-4 rounded-2xl font-semibold text-sm shadow-sm flex items-center justify-center gap-2 transition-all group">
                             <span>Chi sono</span>
@@ -1023,7 +1023,7 @@
                             </div>
                             <label class="flex items-start gap-2 text-[11px] text-white/85 cursor-pointer">
                                 <input type="checkbox" required class="mt-0.5 accent-[#F28F4B] w-3.5 h-3.5 rounded shrink-0">
-                                <span>Acconsento secondo la <button type="button" onclick="openPrivacyPolicy()" class="underline font-semibold hover:text-[#F28F4B]">Privacy Policy</button>.</span>
+                                <span>Acconsento a ricevere la guida gratuita e la newsletter secondo la <button type="button" onclick="openPrivacyPolicy()" class="underline font-semibold hover:text-[#F28F4B]">Privacy Policy</button> (disiscrizione in qualsiasi momento).</span>
                             </label>
                             <button type="submit" class="w-full py-3 px-5 rounded-xl bg-[#F28F4B] hover:bg-[#E07A35] text-white font-semibold text-sm transition-all flex items-center justify-center gap-2">
                                 <span>Inviami la Guida Gratuita</span><i class="ph-bold ph-download-simple"></i>

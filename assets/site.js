@@ -27,11 +27,12 @@ const SITE_CONFIG = {
     // 3. Video intervista (playlist YouTube no-cookie caricata solo al clic — zero peso in apertura pagina)
     videoInterviewEmbedUrl: 'https://www.youtube-nocookie.com/embed/videoseries?list=PLYisIkvNudaz82Pf_74MyXNMBY1Is50hL',
     videoInterviewPlaylistUrl: 'https://youtube.com/playlist?list=PLYisIkvNudaz82Pf_74MyXNMBY1Is50hL',
+    videoInterviewMobileUrl: 'https://www.youtube.com/watch?v=CVjWHjtMBqQ&list=PLYisIkvNudaz82Pf_74MyXNMBY1Is50hL&index=1',
 
     // 4. Endpoint reali per i moduli (Formspree / Brevo / MailerLite)
     forms: {
         contactEndpoint: '',
-        pdfGuideEndpoint: ''
+        pdfGuideEndpoint: 'https://70ba095b.sibforms.com/serve/MUIFAB9cmE4tV-TfMGO--2FXzSEsqHisRYYlGz0m6uBQ1SkgDegoxSXrr71OA1SN7qdreI_d_JPRjS86BN-lZr1JIAepSI--Nv5fFkwE6BN7AaO-ZNgYwYnv0FQ9slC-34BOG_qUTPbRgDUeiHXUo4knnlFQCMUkyEZJd1pxPG4XCcOrR-SgDuJAc2-KJqrqpg8MID_50VCF1AxQ9A=='
     },
 
     // 5. Link ufficiali Iubenda (se vuoti, apre la modale riepilogativa GDPR)
@@ -957,7 +958,33 @@ function sendQuizResultToContact(planKey) {
     window.location.href = `contatti.html?${params.toString()}`;
 }
 
+function isMobileVideoDevice() {
+    const isSmallViewport = Boolean(window.matchMedia && window.matchMedia('(max-width: 767px)').matches);
+    const isTouchCoarse = Boolean(window.matchMedia && window.matchMedia('(hover: none) and (pointer: coarse)').matches);
+    const isMobileUA = /Android|iPhone|iPad|iPod|IEMobile|Opera Mini/i.test(navigator.userAgent || '');
+    return isSmallViewport || isTouchCoarse || isMobileUA;
+}
+
+function handleVideoInterviewClick(event) {
+    if (event && (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button === 1)) {
+        return true;
+    }
+    if (isMobileVideoDevice()) {
+        // Su mobile lascia seguire il link diretto a YouTube (apre l'app YouTube e avvia subito la playlist)
+        return true;
+    }
+    if (event) event.preventDefault();
+    openVideoModal();
+    return false;
+}
+
 function openVideoModal() {
+    const mobileWatchUrl = SITE_CONFIG.videoInterviewMobileUrl || SITE_CONFIG.videoInterviewPlaylistUrl || 'https://www.youtube.com/@FeelingFelino-CRF';
+    if (isMobileVideoDevice()) {
+        window.location.href = mobileWatchUrl;
+        return;
+    }
+
     ensureSharedModals();
     const body = document.getElementById('generic-modal-body');
     const isLocalFile = window.location.protocol === 'file:';
@@ -1051,35 +1078,141 @@ function closeGenericModal() {
     syncBodyScrollLock();
 }
 
+function submitBrevoFormViaIframe(endpoint, fields) {
+    return new Promise((resolve) => {
+        const frameName = 'ff-brevo-submit-frame';
+        let iframe = document.querySelector(`iframe[name="${frameName}"]`);
+        if (!iframe) {
+            iframe = document.createElement('iframe');
+            iframe.name = frameName;
+            iframe.title = 'Invio iscrizione newsletter';
+            iframe.setAttribute('aria-hidden', 'true');
+            iframe.style.cssText = 'position:absolute;width:0;height:0;border:0;visibility:hidden;pointer-events:none;';
+            document.body.appendChild(iframe);
+        }
+
+        const form = document.createElement('form');
+        form.method = 'POST';
+        form.action = endpoint;
+        form.target = frameName;
+        form.style.display = 'none';
+
+        Object.entries(fields).forEach(([key, val]) => {
+            const input = document.createElement('input');
+            input.type = 'hidden';
+            input.name = key;
+            input.value = val;
+            form.appendChild(input);
+        });
+
+        let settled = false;
+        const finish = () => {
+            if (settled) return;
+            settled = true;
+            clearTimeout(timer);
+            iframe.removeEventListener('load', finish);
+            form.remove();
+            resolve(true);
+        };
+
+        const timer = setTimeout(finish, 2500);
+        iframe.addEventListener('load', finish, { once: true });
+        document.body.appendChild(form);
+        form.submit();
+    });
+}
+
 // Form Guida PDF Gratuita
 async function handlePdfGuideSubmit(e) {
     e.preventDefault();
+    const formEl = e.target;
     const fb = document.getElementById('pdf-feedback');
     const name = document.getElementById('pdf-name').value.trim();
     const email = document.getElementById('pdf-email').value.trim();
+    const submitBtn = formEl.querySelector('button[type="submit"]');
+    const endpoint = SITE_CONFIG.forms.pdfGuideEndpoint;
+    let succeeded = false;
 
-    if (SITE_CONFIG.forms.pdfGuideEndpoint) {
+    if (endpoint) {
+        const prevBtnHtml = submitBtn ? submitBtn.innerHTML : '';
+        if (submitBtn) {
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = '<span>Invio in corso…</span>';
+        }
+
+        const isBrevo = /sibforms\.com\/serve\//i.test(endpoint);
         try {
-            const res = await fetch(SITE_CONFIG.forms.pdfGuideEndpoint, {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-                body: JSON.stringify({ name, email, source: 'Guida Gratuita Feeling Felino' })
-            });
-            if (!res.ok) throw new Error('Errore invio');
-            fb.textContent = '✨ Perfetto! Controlla la tua casella email per scaricare la guida PDF di Feeling Felino.';
+            if (isBrevo) {
+                const brevoFields = {
+                    EMAIL: email,
+                    email_address_check: '',
+                    locale: 'it',
+                    html_type: 'simple'
+                };
+                const formData = new FormData();
+                Object.entries(brevoFields).forEach(([k, v]) => formData.append(k, v));
+                const ajaxUrl = endpoint + (endpoint.includes('?') ? '&' : '?') + 'isAjax=1';
+
+                try {
+                    const res = await fetch(ajaxUrl, { method: 'POST', body: formData });
+                    if (!res.ok) {
+                        const err = new Error('BREVO_HTTP_ERROR');
+                        err.code = 'BREVO_HTTP_ERROR';
+                        throw err;
+                    }
+                    const contentType = res.headers.get('content-type') || '';
+                    if (contentType.includes('application/json')) {
+                        const data = await res.json();
+                        if (data && (data.success === false || data.errors)) {
+                            const err = new Error('BREVO_VALIDATION_ERROR');
+                            err.code = 'BREVO_VALIDATION_ERROR';
+                            throw err;
+                        }
+                    }
+                } catch (fetchErr) {
+                    if (fetchErr && (fetchErr.code === 'BREVO_HTTP_ERROR' || fetchErr.code === 'BREVO_VALIDATION_ERROR')) {
+                        throw fetchErr;
+                    }
+                    if (navigator.onLine === false) {
+                        throw fetchErr;
+                    }
+                    // Fallback cross-origin nativo: invio diretto al form Brevo tramite iframe nascosto (senza cambiare pagina)
+                    await submitBrevoFormViaIframe(endpoint, brevoFields);
+                }
+
+                fb.textContent = '✨ Quasi fatto! Controlla la tua casella email (anche in Spam o Promozioni) e clicca sul link di conferma per ricevere subito la guida PDF di Feeling Felino.';
+                succeeded = true;
+            } else {
+                const res = await fetch(endpoint, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+                    body: JSON.stringify({ name, email, source: 'Guida Gratuita Feeling Felino' })
+                });
+                if (!res.ok) throw new Error('Errore invio');
+                fb.textContent = '✨ Perfetto! Controlla la tua casella email per scaricare la guida PDF di Feeling Felino.';
+                succeeded = true;
+            }
         } catch {
-            fb.textContent = 'Si è verificato un problema temporaneo. Scrivimi a info@feelingfelino.it per ricevere la guida!';
+            fb.textContent = 'Controlla di aver inserito un’email valida e riprova tra poco, oppure scrivimi a info@feelingfelino.it per ricevere la guida!';
+        } finally {
+            if (submitBtn) {
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = prevBtnHtml;
+            }
         }
     } else {
         const subject = encodeURIComponent('Richiesta Guida Gratuita - I 5 pilastri del benessere felino');
         const body = encodeURIComponent(`Ciao Daniela,\nsono ${name} (${email}) e vorrei ricevere la guida PDF gratuita "I 5 pilastri del benessere felino".`);
         window.location.href = `mailto:${SITE_CONFIG.email}?subject=${subject}&body=${body}`;
         fb.textContent = '✨ Si è aperto il tuo programma email per inviare la richiesta a info@feelingfelino.it.';
+        succeeded = true;
     }
 
     fb.classList.remove('hidden');
     triggerAnim(fb, 'animate-swap');
-    e.target.reset();
+    if (succeeded) {
+        formEl.reset();
+    }
 }
 
 // Form Contatti
@@ -1469,6 +1602,14 @@ window.addEventListener('DOMContentLoaded', () => {
             el.href = SITE_CONFIG.guidesShopUrl;
             el.target = '_blank';
             el.rel = 'noopener noreferrer';
+        });
+    }
+
+    // Link diretto video intervista YouTube per mobile (se configurato in SITE_CONFIG.videoInterviewMobileUrl)
+    const videoMobileUrl = SITE_CONFIG.videoInterviewMobileUrl || SITE_CONFIG.videoInterviewPlaylistUrl;
+    if (videoMobileUrl) {
+        document.querySelectorAll('[data-video-interview-link]').forEach((el) => {
+            el.href = videoMobileUrl;
         });
     }
 

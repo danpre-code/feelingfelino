@@ -94,7 +94,7 @@
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..600&family=Fredoka:wght@300..600&display=swap" rel="stylesheet">
     <script src="https://unpkg.com/@phosphor-icons/web"></script>
     <link rel="stylesheet" href="assets/site.css?v=5">
-    <script src="assets/site.js?v=10" defer></script>
+    <script src="assets/site.js?v=11" defer></script>
 </head>
 <body class="bg-[#FEF7ED] antialiased selection:bg-[#F28F4B] selection:text-white">
 
@@ -187,16 +187,16 @@
                             </div>
                         </div>
 
-                        <div class="card-hover bg-white p-6 rounded-3xl border border-[#D9B6BC]/50 shadow-sm flex items-center justify-between gap-4">
+                        <a href="https://www.youtube.com/watch?v=CVjWHjtMBqQ&amp;list=PLYisIkvNudaz82Pf_74MyXNMBY1Is50hL&amp;index=1" target="_blank" rel="noopener noreferrer" data-video-interview-link onclick="return handleVideoInterviewClick(event)" aria-label="Guarda la mia intervista" class="card-hover bg-white p-6 rounded-3xl border border-[#D9B6BC]/50 shadow-sm flex items-center justify-between gap-4 group">
                             <div class="space-y-1">
-                                <span class="text-[11px] font-semibold uppercase tracking-wider text-[#232121]/70">Video Presentazione</span>
+                                <span class="text-[11px] font-semibold uppercase tracking-wider text-[#232121]/70 block">Video Presentazione</span>
                                 <h2 class="font-editorial text-xl font-medium text-[#F28F4B]">Guarda la mia intervista</h2>
                                 <p class="text-xs text-[#232121]/75">Scopri come svolgo le consulenze e cosa significa ascoltare davvero il tuo gatto.</p>
                             </div>
-                            <button type="button" onclick="openVideoModal()" aria-label="Guarda la mia intervista" class="pulse-ring w-14 h-14 rounded-2xl bg-[#F28F4B] hover:bg-[#232121] text-white flex items-center justify-center shrink-0 shadow-md hover:scale-105 transition-transform">
+                            <span class="pulse-ring w-14 h-14 rounded-2xl bg-[#F28F4B] group-hover:bg-[#232121] text-white flex items-center justify-center shrink-0 shadow-md group-hover:scale-105 transition-all">
                                 <i class="ph-fill ph-play text-2xl"></i>
-                            </button>
-                        </div>
+                            </span>
+                        </a>
                     </div>
 
                     <!-- Testi ufficiali + Citazione + Attestati cliccabili -->
