@@ -12,12 +12,10 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..600&family=Fredoka:wght@300..600&display=swap" rel="stylesheet">
     <script src="https://unpkg.com/@phosphor-icons/web"></script>
-    <link href="https://assets.calendly.com/assets/external/widget.css" rel="stylesheet">
-    <script src="https://assets.calendly.com/assets/external/widget.js" type="text/javascript" async></script>
-    <link rel="stylesheet" href="assets/site.css?v=3">
-    <script src="assets/site.js?v=3" defer></script>
+    <link rel="stylesheet" href="assets/site.css?v=5">
+    <script src="assets/site.js?v=10" defer></script>
 </head>
-<body class="antialiased selection:bg-[#F28F4B] selection:text-white">
+<body data-no-whatsapp class="bg-[#FEF7ED] antialiased selection:bg-[#F28F4B] selection:text-white">
 
     <div id="scroll-progress" class="fixed top-0 left-0 h-1 bg-[#F28F4B] z-[60] transition-all duration-100" style="width: 0%;"></div>
     <div id="cursor-ring"></div>
@@ -32,8 +30,8 @@
                     <a href="percorsi.html" class="hover:text-black transition-colors py-2 relative group">Percorsi<span class="absolute bottom-0 left-0 w-0 h-[3px] bg-black transition-all duration-300 group-hover:w-full"></span></a>
                 </nav>
                 <a href="index.html" aria-label="Feeling Felino - Home" class="flex flex-col items-center justify-center group focus:outline-none py-1">
-                    <img src="assets/logo-trasparente.png" alt="Logo Feeling Felino" class="h-14 sm:h-16 lg:h-[74px] w-auto object-contain group-hover:scale-105 transition-transform duration-300">
-                    <img src="assets/logo-scritta.png" alt="" aria-hidden="true" class="h-6 sm:h-7 lg:h-8 -mt-2.5 sm:-mt-3 lg:-mt-3.5 w-auto object-contain">
+                    <img src="assets/logo-trasparente.webp" alt="Logo Feeling Felino" class="h-14 sm:h-16 lg:h-[74px] w-auto object-contain group-hover:scale-105 transition-transform duration-300">
+                    <img src="assets/logo-scritta.webp" alt="" aria-hidden="true" class="h-6 sm:h-7 lg:h-8 -mt-2.5 sm:-mt-3 lg:-mt-3.5 w-auto object-contain">
                     <span class="sr-only">Feeling Felino</span>
                 </a>
                 <nav class="hidden lg:flex items-center justify-start space-x-5 xl:space-x-6 text-sm font-medium tracking-wide text-[#232121] whitespace-nowrap">
@@ -64,22 +62,21 @@
     </header>
 
     <!-- Page Hero -->
-    <section class="hero-feeling-bg relative -mt-20 lg:-mt-24 pt-28 pb-16 lg:pt-36 lg:pb-20 overflow-hidden">
+    <section class="hero-feeling-bg relative -mt-20 lg:-mt-24 pt-28 pb-12 lg:pt-36 lg:pb-14 overflow-hidden">
+        <div class="absolute -top-24 -left-24 w-96 h-96 bg-[#F28F4B]/15 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute top-1/3 -right-24 w-96 h-96 bg-[#F9D2A9]/30 rounded-full blur-3xl pointer-events-none"></div>
         <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-4 reveal active">
-            <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white text-xs font-semibold uppercase tracking-widest text-[#F28F4B] border border-[#D9B6BC]/50 shadow-sm">
-                Contatti
-            </span>
-            <h1 class="font-editorial text-4xl sm:text-5xl lg:text-6xl font-normal text-[#232121] leading-tight">
+            <h1 data-no-paws class="font-editorial text-4xl sm:text-5xl lg:text-6xl font-normal text-[#232121] leading-tight">
                 Contattami! <span class="italic font-light text-[#F28F4B]">Parliamo del tuo gatto.</span>
             </h1>
-            <p class="text-base sm:text-lg text-black/80 max-w-2xl mx-auto leading-relaxed">
+            <p data-no-paws class="text-base sm:text-lg text-black/80 max-w-2xl mx-auto leading-relaxed">
                 Hai un dubbio su quale percorso scegliere o desideri informazioni su una Gift Card? Scrivimi qui sotto: ti rispondo entro 24/48 ore lavorative.
             </p>
         </div>
     </section>
 
     <!-- Contatti & Modulo -->
-    <section class="py-20 bg-[#F9D2A9]">
+    <section class="py-10 lg:py-14 bg-gradient-to-b from-[#FFE9ED] via-[#FEF7ED] to-[#FFE9ED] relative">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start reveal">
 

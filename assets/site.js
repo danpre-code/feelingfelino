@@ -10,15 +10,15 @@ const SITE_CONFIG = {
         mesi2:             'https://calendly.com/feelingfelino-info/percorso-2-mesi',
         grandiCambiamenti: 'https://calendly.com/feelingfelino-info/percorso-grandi-cambiamenti'
     },
-    calendlyThemeParams: 'background_color=ffffff&text_color=232121&primary_color=f28f4b&hide_gdpr_banner=1',
+    calendlyThemeParams: 'background_color=ffffff&text_color=232121&primary_color=f28f4b&hide_gdpr_banner=1&locale=it',
 
     // 2. Stripe Payment Links per le Gift Card (se vuoti, precompila la richiesta su contatti.html)
     stripeGiftLinks: {
-        singola:           '',
-        mese1:             '',
-        mesi2:             '',
-        grandiCambiamenti: '',
-        custom:            ''
+        singola:           'https://buy.stripe.com/28EbJ19ZB9AWbDV73FaR204',
+        mese1:             'https://buy.stripe.com/aFa00j4FhfZkbDV5ZBaR202',
+        mesi2:             'https://buy.stripe.com/5kQ00jfjVdRccHZ73FaR203',
+        grandiCambiamenti: 'https://buy.stripe.com/eVq14ndbNcN84bt2NpaR208',
+        custom:            'https://buy.stripe.com/4gM5kD1t53cyazR87JaR201'
     },
 
     // 2B. Link diretto pagina vendita/catalogo Guide (Payhip)
@@ -41,6 +41,12 @@ const SITE_CONFIG = {
         termsUrl:         ''
     },
 
+    // 6. Contatto WhatsApp ufficiale (numero internazionale senza + o spazi)
+    whatsapp: {
+        phone: '393780605867',
+        defaultMessage: 'Ciao Daniela, ti scrivo dal sito Feeling Felino per avere informazioni sui tuoi percorsi di consulenza.'
+    },
+
     email: 'info@feelingfelino.it'
 };
 
@@ -56,6 +62,7 @@ function resolveAssetFallback(imgEl) {
     const base = imgEl.getAttribute('data-asset-base');
     if (!base) return;
     const candidates = [
+        'assets/' + base + '.webp',
         'assets/' + base + '.jpg',
         'assets/' + base + '.jpeg',
         'assets/' + base + '.JPEG',
@@ -70,18 +77,144 @@ function resolveAssetFallback(imgEl) {
     }
 }
 
-// Apertura Popup Calendly
+// Caricamento on-demand + pre-riscaldamento intelligente di Calendly
+// (0 KB al caricamento iniziale, ma istantaneo quando l'utente si avvicina o clicca "Prenota")
+let calendlyLoadPromise = null;
+let calendlyPreconnected = false;
+
+function preconnectCalendly() {
+    if (calendlyPreconnected) return;
+    calendlyPreconnected = true;
+    ['https://assets.calendly.com', 'https://calendly.com'].forEach((origin) => {
+        if (!document.querySelector(`link[rel="preconnect"][href="${origin}"]`)) {
+            const link = document.createElement('link');
+            link.rel = 'preconnect';
+            link.href = origin;
+            link.crossOrigin = 'anonymous';
+            document.head.appendChild(link);
+        }
+    });
+}
+
+function loadCalendlyAssets() {
+    if (window.Calendly && typeof window.Calendly.initPopupWidget === 'function' &&
+        document.querySelector('link[data-calendly-css="loaded"]')) {
+        return Promise.resolve(true);
+    }
+    if (calendlyLoadPromise) return calendlyLoadPromise;
+
+    preconnectCalendly();
+
+    const cssPromise = new Promise((resolve) => {
+        const existingLink = document.querySelector('link[href*="assets.calendly.com/assets/external/widget.css"]');
+        if (existingLink) {
+            if (existingLink.dataset.calendlyCss === 'loaded' || existingLink.sheet) {
+                existingLink.dataset.calendlyCss = 'loaded';
+                resolve(true);
+                return;
+            }
+            existingLink.addEventListener('load', () => { existingLink.dataset.calendlyCss = 'loaded'; resolve(true); }, { once: true });
+            existingLink.addEventListener('error', () => resolve(false), { once: true });
+            return;
+        }
+        const link = document.createElement('link');
+        link.rel = 'stylesheet';
+        link.href = 'https://assets.calendly.com/assets/external/widget.css';
+        const cssTimeout = setTimeout(() => resolve(true), 4000);
+        link.onload = () => {
+            clearTimeout(cssTimeout);
+            link.dataset.calendlyCss = 'loaded';
+            resolve(true);
+        };
+        link.onerror = () => {
+            clearTimeout(cssTimeout);
+            resolve(false);
+        };
+        document.head.appendChild(link);
+    });
+
+    const jsPromise = new Promise((resolve) => {
+        if (window.Calendly && typeof window.Calendly.initPopupWidget === 'function') {
+            resolve(true);
+            return;
+        }
+        const existingScript = document.querySelector('script[src*="assets.calendly.com/assets/external/widget.js"]');
+        if (existingScript) {
+            existingScript.addEventListener('load', () => resolve(Boolean(window.Calendly && typeof window.Calendly.initPopupWidget === 'function')), { once: true });
+            existingScript.addEventListener('error', () => resolve(false), { once: true });
+            return;
+        }
+        const script = document.createElement('script');
+        script.src = 'https://assets.calendly.com/assets/external/widget.js';
+        script.async = true;
+        const timeoutId = setTimeout(() => resolve(false), 6000);
+        script.onload = () => {
+            clearTimeout(timeoutId);
+            resolve(Boolean(window.Calendly && typeof window.Calendly.initPopupWidget === 'function'));
+        };
+        script.onerror = () => {
+            clearTimeout(timeoutId);
+            resolve(false);
+        };
+        document.head.appendChild(script);
+    });
+
+    calendlyLoadPromise = Promise.all([cssPromise, jsPromise]).then(([cssOk, jsOk]) => {
+        const ready = Boolean(cssOk && jsOk && window.Calendly && typeof window.Calendly.initPopupWidget === 'function');
+        if (!ready) calendlyLoadPromise = null;
+        return ready;
+    });
+
+    return calendlyLoadPromise;
+}
+
+function initCalendlyWarmup() {
+    const triggers = document.querySelectorAll('[onclick*="openCalendly"]');
+    if (!triggers.length) return;
+
+    const warmOnce = () => { loadCalendlyAssets(); };
+
+    // 1. Pre-carica non appena l'utente passa sopra o tocca un pulsante "Prenota"
+    triggers.forEach((el) => {
+        el.addEventListener('pointerenter', warmOnce, { passive: true, once: true });
+        el.addEventListener('touchstart', warmOnce, { passive: true, once: true });
+        el.addEventListener('focus', warmOnce, { passive: true, once: true });
+    });
+
+    // 2. Su pagine con i pulsanti "Prenota", pre-carica in background appena l'utente scorre vicino alle card
+    if ('IntersectionObserver' in window) {
+        const calObs = new IntersectionObserver((entries, obs) => {
+            if (entries.some((e) => e.isIntersecting)) {
+                warmOnce();
+                obs.disconnect();
+            }
+        }, { rootMargin: '250px 0px' });
+        triggers.forEach((el) => calObs.observe(el));
+    }
+}
+
+// Apertura Popup Calendly (caricato solo al clic su "Prenota")
 function openCalendly(planKey) {
     const baseUrl = SITE_CONFIG.calendly[planKey];
     if (!baseUrl) return;
     const sep = baseUrl.includes('?') ? '&' : '?';
     const themedUrl = baseUrl + sep + SITE_CONFIG.calendlyThemeParams;
 
-    if (window.Calendly && typeof window.Calendly.initPopupWidget === 'function') {
+    if (window.Calendly && typeof window.Calendly.initPopupWidget === 'function' &&
+        document.querySelector('link[data-calendly-css="loaded"]')) {
         window.Calendly.initPopupWidget({ url: themedUrl });
-    } else {
-        window.open(themedUrl, '_blank', 'noopener,noreferrer');
+        return;
     }
+
+    document.body.style.cursor = 'progress';
+    loadCalendlyAssets().then((ready) => {
+        document.body.style.cursor = '';
+        if (ready && window.Calendly && typeof window.Calendly.initPopupWidget === 'function') {
+            window.Calendly.initPopupWidget({ url: themedUrl });
+        } else {
+            window.open(themedUrl, '_blank', 'noopener,noreferrer');
+        }
+    });
 }
 
 // ==========================================================================
@@ -315,8 +448,10 @@ const quizState = {
 function syncBodyScrollLock() {
     const quizModal = document.getElementById('quiz-modal');
     const genericModal = document.getElementById('generic-modal');
+    const certLightbox = document.getElementById('cert-lightbox');
     const anyOpen = (quizModal && !quizModal.classList.contains('hidden')) ||
-                    (genericModal && !genericModal.classList.contains('hidden'));
+                    (genericModal && !genericModal.classList.contains('hidden')) ||
+                    (certLightbox && !certLightbox.classList.contains('hidden'));
     document.body.classList.toggle('modal-open', Boolean(anyOpen));
 }
 
@@ -365,8 +500,8 @@ function ensureSharedModals() {
         </div>
 
         <!-- PULSANTE DISCRETO TORNA SU -->
-        <button id="back-to-top" onclick="window.scrollTo({top: 0, behavior: 'smooth'})" aria-label="Torna in cima" class="fixed bottom-5 right-5 z-40 w-11 h-11 rounded-full bg-[#260C09]/90 hover:bg-[#F28F4B] text-white shadow-lg flex items-center justify-center">
-            <i class="ph-bold ph-arrow-up text-lg"></i>
+        <button id="back-to-top" onclick="window.scrollTo({top: 0, behavior: 'smooth'})" aria-label="Torna in cima" class="fixed bottom-5 right-5 z-40 w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-[#260C09]/90 hover:bg-[#F28F4B] text-white shadow-lg flex items-center justify-center">
+            <i class="ph-bold ph-arrow-up text-base sm:text-lg"></i>
         </button>
     `;
     document.body.appendChild(wrapper);
@@ -384,6 +519,38 @@ function ensureSharedModals() {
             }
         });
     }
+}
+
+// Pulsante WhatsApp ufficiale flottante (attivo su tutte le pagine tranne Contatti)
+function ensureWhatsAppButton() {
+    if (!SITE_CONFIG.whatsapp || !SITE_CONFIG.whatsapp.phone) return;
+    if (document.body.hasAttribute('data-no-whatsapp')) return;
+    if (/(^|\/)contatti(\.html)?\/?$/i.test(window.location.pathname || '')) return;
+    if (document.getElementById('whatsapp-fab')) {
+        document.body.classList.add('has-whatsapp-fab');
+        return;
+    }
+
+    const waUrl = `https://wa.me/${SITE_CONFIG.whatsapp.phone}?text=${encodeURIComponent(SITE_CONFIG.whatsapp.defaultMessage || '')}`;
+    const btn = document.createElement('a');
+    btn.id = 'whatsapp-fab';
+    btn.href = waUrl;
+    btn.setAttribute('data-whatsapp-link', '');
+    btn.target = '_blank';
+    btn.rel = 'noopener noreferrer';
+    btn.setAttribute('aria-label', 'Scrivimi su WhatsApp');
+    btn.title = 'Scrivimi su WhatsApp';
+    btn.className = 'whatsapp-fab fixed z-[45] w-12 h-12 sm:w-14 sm:h-14 rounded-full text-white flex items-center justify-center group focus:outline-none focus:ring-4 focus:ring-[#25D366]/40';
+    btn.innerHTML = `
+        <span class="hidden sm:block pointer-events-none opacity-0 translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-200 absolute right-16 whitespace-nowrap bg-[#260C09] text-white text-xs font-semibold px-3.5 py-2 rounded-xl shadow-lg">
+            Scrivimi su WhatsApp
+        </span>
+        <svg viewBox="0 0 32 32" class="w-7 h-7 sm:w-8 sm:h-8 fill-current" aria-hidden="true">
+            <path d="M16.004 3.2C8.94 3.2 3.2 8.94 3.2 16.004c0 2.256.59 4.458 1.712 6.398L3.09 29.04l6.81-1.786a12.75 12.75 0 0 0 6.104 1.554h.005c7.06 0 12.8-5.74 12.8-12.804 0-3.42-1.332-6.634-3.75-9.052A12.72 12.72 0 0 0 16.004 3.2Zm0 23.448h-.004a10.62 10.62 0 0 1-5.412-1.48l-.388-.23-4.042 1.06 1.08-3.94-.252-.402a10.58 10.58 0 0 1-1.626-5.652c0-5.868 4.774-10.644 10.648-10.644 2.842 0 5.514 1.108 7.522 3.12a10.575 10.575 0 0 1 3.118 7.528c0 5.868-4.776 10.64-10.644 10.64Zm5.84-7.972c-.32-.16-1.894-.934-2.188-1.042-.292-.106-.506-.16-.72.16-.214.32-.826 1.042-1.014 1.254-.186.214-.374.24-.694.08-.32-.16-1.352-.498-2.576-1.59-.952-.85-1.594-1.898-1.782-2.218-.186-.32-.02-.494.14-.654.144-.144.32-.374.48-.56.16-.186.214-.32.32-.534.106-.214.054-.4-.026-.56-.08-.16-.72-1.734-.986-2.374-.26-.624-.524-.54-.72-.55l-.614-.01c-.214 0-.56.08-.854.4-.294.32-1.12 1.094-1.12 2.668s1.148 3.094 1.308 3.308c.16.214 2.258 3.448 5.47 4.834.764.33 1.36.528 1.824.676.766.244 1.464.21 2.016.126.614-.092 1.894-.774 2.16-1.522.268-.748.268-1.388.188-1.522-.08-.134-.294-.214-.614-.374Z"/>
+        </svg>
+    `;
+    document.body.appendChild(btn);
+    document.body.classList.add('has-whatsapp-fab');
 }
 
 function openQuizModal() {
@@ -609,6 +776,7 @@ function buildQuizContactSummary(planKey) {
 }
 
 function computeAndRenderQuizResult() {
+    loadCalendlyAssets();
     const { primaryKey, secondaryKey } = computeQuizRanking();
     quizState.resultPrimaryKey = primaryKey;
     quizState.resultSecondaryKey = secondaryKey;
@@ -962,8 +1130,6 @@ async function handleContactSubmit(e) {
 
 // Zampette in background (un solo gatto per volta, 2x, gradiente scuro, sempre sotto)
 function initBackgroundCatPaws() {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-
     let pawGradCounter = 0;
     function createPawSvg(colorTop, colorBottom) {
         const gid = 'paw-g-' + (++pawGradCounter);
@@ -997,21 +1163,34 @@ function initBackgroundCatPaws() {
         const isWarmPeach = sec.classList.contains('bg-[#F9D2A9]');
         const colorTop = '#3B1C16';
         const colorBottom = isWarmPeach ? '#7A3E34' : '#8C4A3B';
-        layer.style.setProperty('--paw-opacity', isGradient ? '0.26' : (isWarmPeach ? '0.26' : '0.22'));
+        const opacityVal = isGradient ? '0.26' : (isWarmPeach ? '0.26' : '0.22');
+        layer.style.setProperty('--paw-opacity', opacityVal);
+        layer.style.opacity = opacityVal;
 
         sec.insertBefore(layer, sec.firstChild);
-        sectionMeta.set(sec, { layer, colorTop, colorBottom, ratio: 0 });
+        sectionMeta.set(sec, { layer, colorTop, colorBottom });
     });
 
     let activeSection = sections[0];
     let activeWalker = null;
 
+    function getVisibleSectionBand(sec) {
+        const vh = window.innerHeight || document.documentElement.clientHeight || 700;
+        const rect = sec.getBoundingClientRect();
+        const visiblePx = Math.max(0, Math.min(rect.bottom, vh) - Math.max(rect.top, 0));
+        const h = sec.clientHeight || Math.max(rect.height, 520);
+        const visTop = Math.max(0, -rect.top);
+        const visBottom = Math.min(h, vh - rect.top);
+        return { visiblePx, visTop, visBottom, h };
+    }
+
     function pickMostVisibleSection() {
-        let bestSec = activeSection;
-        let bestRatio = 0;
-        sectionMeta.forEach((meta, sec) => {
-            if (meta.ratio > bestRatio) {
-                bestRatio = meta.ratio;
+        let bestSec = activeSection || sections[0];
+        let bestPx = 0;
+        sections.forEach((sec) => {
+            const { visiblePx } = getVisibleSectionBand(sec);
+            if (visiblePx > bestPx) {
+                bestPx = visiblePx;
                 bestSec = sec;
             }
         });
@@ -1045,22 +1224,27 @@ function initBackgroundCatPaws() {
 
     function createWalker(sec) {
         const w = sec.clientWidth || window.innerWidth;
-        const h = sec.clientHeight || 520;
+        const band = getVisibleSectionBand(sec);
+        const h = band.h;
+        const bandTop = band.visiblePx > 80 ? band.visTop : 0;
+        const bandBottom = band.visiblePx > 80 ? band.visBottom : h;
+        const bandH = Math.max(220, bandBottom - bandTop);
         const zones = getNoPawZones(sec);
+        const isNarrow = w < 640;
         const edge = Math.floor(Math.random() * 4);
         let x, y;
-        if (edge === 0) { x = -30; y = h * (0.14 + Math.random() * 0.72); }
-        else if (edge === 1) { x = w + 30; y = h * (0.14 + Math.random() * 0.72); }
-        else if (edge === 2) { x = w * (0.14 + Math.random() * 0.72); y = -30; }
-        else { x = w * (0.14 + Math.random() * 0.72); y = h + 30; }
+        if (edge === 0) { x = -30; y = bandTop + bandH * (0.14 + Math.random() * 0.72); }
+        else if (edge === 1) { x = w + 30; y = bandTop + bandH * (0.14 + Math.random() * 0.72); }
+        else if (edge === 2) { x = w * (0.14 + Math.random() * 0.72); y = Math.max(-30, bandTop - 30); }
+        else { x = w * (0.14 + Math.random() * 0.72); y = Math.min(h + 30, bandBottom + 30); }
 
         let targetX = w * (0.22 + Math.random() * 0.56);
-        let targetY = h * (0.22 + Math.random() * 0.56);
+        let targetY = bandTop + bandH * (0.22 + Math.random() * 0.56);
         if (zones.length) {
             for (let attempt = 0; attempt < 8; attempt++) {
                 const cx = w * (0.12 + Math.random() * 0.76);
-                const cy = h * (0.12 + Math.random() * 0.76);
-                if (!isInsideNoPawZone(cx, cy, 48, zones)) {
+                const cy = bandTop + bandH * (0.12 + Math.random() * 0.76);
+                if (!isInsideNoPawZone(cx, cy, isNarrow ? 22 : 48, zones)) {
                     targetX = cx;
                     targetY = cy;
                     break;
@@ -1078,8 +1262,8 @@ function initBackgroundCatPaws() {
             stepsUntilTurn: 2 + Math.floor(Math.random() * 4),
             stepIndex: 0,
             maxSteps: 12 + Math.floor(Math.random() * 10),
-            stepLength: 82 + Math.random() * 14,
-            size: 46 + Math.random() * 8
+            stepLength: (isNarrow ? 64 : 82) + Math.random() * 14,
+            size: (isNarrow ? 38 : 46) + Math.random() * 8
         };
     }
 
@@ -1089,7 +1273,10 @@ function initBackgroundCatPaws() {
             setTimeout(runSingleCatStep, 600);
             return;
         }
-        if (!activeWalker || activeWalker.sec !== targetSec) {
+        const band = getVisibleSectionBand(targetSec);
+        const walkerOffViewport = activeWalker && activeWalker.sec === targetSec && band.visiblePx > 80 &&
+            (activeWalker.y < band.visTop - 160 || activeWalker.y > band.visBottom + 160);
+        if (!activeWalker || activeWalker.sec !== targetSec || walkerOffViewport) {
             activeSection = targetSec;
             activeWalker = createWalker(targetSec);
         }
@@ -1111,9 +1298,12 @@ function initBackgroundCatPaws() {
         }
 
         if (wk.stepIndex >= 2 && wk.stepIndex < wk.maxSteps - 3) {
-            const margin = 80;
-            if (wk.x < margin || wk.x > w - margin || wk.y < margin || wk.y > h - margin) {
-                const toCenter = Math.atan2(h / 2 - wk.y, w / 2 - wk.x);
+            const margin = w < 640 ? 48 : 80;
+            const minY = band.visiblePx > 80 ? band.visTop + margin : margin;
+            const maxY = band.visiblePx > 80 ? band.visBottom - margin : h - margin;
+            const centerY = band.visiblePx > 80 ? (band.visTop + band.visBottom) / 2 : h / 2;
+            if (wk.x < margin || wk.x > w - margin || wk.y < minY || wk.y > maxY) {
+                const toCenter = Math.atan2(centerY - wk.y, w / 2 - wk.x);
                 let diff = toCenter - wk.heading;
                 while (diff > Math.PI) diff -= Math.PI * 2;
                 while (diff < -Math.PI) diff += Math.PI * 2;
@@ -1132,7 +1322,7 @@ function initBackgroundCatPaws() {
         const py = wk.y + ny * (18 * side);
         const angleDeg = (wk.heading * 180) / Math.PI + 90 + (side * 4);
 
-        const safePad = wk.size * 0.65 + 14;
+        const safePad = w < 640 ? (wk.size * 0.35 + 4) : (wk.size * 0.65 + 14);
         if (!noPawZones.length || !isInsideNoPawZone(px, py, safePad, noPawZones)) {
             const paw = document.createElement('span');
             paw.className = 'paw-step';
@@ -1140,8 +1330,8 @@ function initBackgroundCatPaws() {
             paw.style.top = py + 'px';
             paw.style.width = wk.size + 'px';
             paw.style.height = wk.size + 'px';
-            paw.style.setProperty('--paw-angle', angleDeg.toFixed(1) + 'deg');
-            paw.innerHTML = createPawSvg(meta.colorTop, meta.colorBottom);
+            paw.style.transform = `translate(-50%, -50%) rotate(${angleDeg.toFixed(1)}deg)`;
+            paw.innerHTML = `<span class="paw-step-inner">${createPawSvg(meta.colorTop, meta.colorBottom)}</span>`;
 
             meta.layer.appendChild(paw);
             setTimeout(() => paw.remove(), 5000);
@@ -1159,20 +1349,13 @@ function initBackgroundCatPaws() {
         setTimeout(runSingleCatStep, 360 + Math.random() * 110);
     }
 
-    const pawObserver = new IntersectionObserver((entries) => {
-        entries.forEach((entry) => {
-            const meta = sectionMeta.get(entry.target);
-            if (meta) meta.ratio = entry.isIntersecting ? entry.intersectionRatio : 0;
-        });
-    }, { threshold: [0, 0.15, 0.35, 0.6, 0.85] });
-
-    sections.forEach((sec) => pawObserver.observe(sec));
     setTimeout(runSingleCatStep, 220);
 }
 
 // Inizializzazione comune su tutte le pagine
 window.addEventListener('DOMContentLoaded', () => {
     ensureSharedModals();
+    ensureWhatsAppButton();
 
     // Menu mobile + icona apertura/chiusura
     const mobileBtn = document.getElementById('mobile-menu-btn');
@@ -1196,16 +1379,39 @@ window.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // Reveal allo scroll
-    const observer = new IntersectionObserver((entries, obs) => {
-        entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-                entry.target.classList.add('active');
-                obs.unobserve(entry.target);
+    // Reveal allo scroll (affidabile anche su schermi mobile bassi e sezioni alte)
+    const revealEls = Array.from(document.querySelectorAll('.reveal:not(.active)'));
+    const activateReveal = (el) => {
+        el.classList.add('active');
+    };
+    const checkVisibleReveals = () => {
+        if (!revealEls.length) return;
+        const vh = window.innerHeight || document.documentElement.clientHeight || 700;
+        for (let i = revealEls.length - 1; i >= 0; i--) {
+            const el = revealEls[i];
+            const rect = el.getBoundingClientRect();
+            if (rect.top < vh * 0.96 && rect.bottom > 0) {
+                activateReveal(el);
+                revealEls.splice(i, 1);
             }
-        });
-    }, { threshold: 0.1 });
-    document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+        }
+    };
+    if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver((entries, obs) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                    activateReveal(entry.target);
+                    obs.unobserve(entry.target);
+                    const idx = revealEls.indexOf(entry.target);
+                    if (idx !== -1) revealEls.splice(idx, 1);
+                }
+            });
+        }, { threshold: 0.01, rootMargin: '0px 0px -20px 0px' });
+        revealEls.forEach((el) => observer.observe(el));
+    } else {
+        revealEls.forEach(activateReveal);
+        revealEls.length = 0;
+    }
 
     // Scroll progress bar + pulsante "Torna su"
     let scrollTicking = false;
@@ -1220,6 +1426,7 @@ window.addEventListener('DOMContentLoaded', () => {
         if (backToTop) {
             backToTop.classList.toggle('visible', winScroll > 480);
         }
+        checkVisibleReveals();
     };
     syncScrollUi();
     window.addEventListener('scroll', () => {
@@ -1265,6 +1472,17 @@ window.addEventListener('DOMContentLoaded', () => {
         });
     }
 
+    // Link pulsante WhatsApp ufficiale (se presente in pagina)
+    if (SITE_CONFIG.whatsapp && SITE_CONFIG.whatsapp.phone) {
+        const waUrl = `https://wa.me/${SITE_CONFIG.whatsapp.phone}?text=${encodeURIComponent(SITE_CONFIG.whatsapp.defaultMessage || '')}`;
+        document.querySelectorAll('[data-whatsapp-link]').forEach((el) => {
+            el.href = waUrl;
+        });
+    }
+
     // Zampette in background
     initBackgroundCatPaws();
+
+    // Pre-riscaldamento intelligente Calendly (solo su pagine con pulsanti "Prenota", dopo il primo render)
+    initCalendlyWarmup();
 });
