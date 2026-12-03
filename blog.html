@@ -8,6 +8,7 @@
     <script type="text/javascript">
     var _iub = _iub || [];
     _iub.csConfiguration = {"siteId":4006162,"cookiePolicyId":29001147,"floatingPreferencesButtonDisplay":"bottom-left","storage":{"useSiteId":true},"banner":{"acceptButtonDisplay":true,"rejectButtonDisplay":true,"customizeButtonDisplay":true,"closeButtonRejects":true,"backgroundColor":"#FFFFFF","textColor":"#232121","acceptButtonColor":"#F28F4B","acceptButtonCaptionColor":"#FFFFFF","rejectButtonColor":"#232121","rejectButtonCaptionColor":"#FFFFFF","customizeButtonColor":"#FEF7ED","customizeButtonCaptionColor":"#232121"}};
+    if (window.location.hostname && /\.github\.io$/i.test(window.location.hostname)) { _iub.csConfiguration.localConsentDomainExact = true; }
     _iub.csLangConfiguration = {"it":{"cookiePolicyId":29001147}};
     </script>
     <script type="text/javascript" src="https://cs.iubenda.com/autoblocking/4006162.js"></script>
@@ -471,7 +472,7 @@
                     <span class="text-xs font-semibold uppercase tracking-wider text-[#F28F4B] flex items-center gap-1.5">
                         <i class="ph-fill ph-shopping-bag-open"></i> Prodotti scelti con cura
                     </span>
-                    <h2 class="font-editorial text-2xl sm:text-3xl font-medium text-[#232121]">Visita la mia vetrina con i prodotti consigliati</h2>
+                    <h2 class="font-editorial text-2xl sm:text-3xl font-medium text-[#232121]">Visita la mia vetrina con i prodotti consigliati<a href="#nota-affiliazione-amazon" aria-label="Leggi la nota sull'affiliazione Amazon nel footer" title="Nota affiliazione Amazon" class="text-[#F28F4B] hover:underline">*</a></h2>
                     <p class="text-sm text-black/80 leading-relaxed">
                         Tiragraffi stabili, fontanelle silenziose, lettiere ampie aperte, bacchette predatorie e giochi di attivazione mentale selezionati con cura per il benessere del tuo felino.
                     </p>
@@ -519,7 +520,7 @@
             </div>
             <div class="pt-3.5 text-center text-xs text-white/65">
                 Copyright © 2026 Daniela Tartarini – Consulente della Relazione Felina® SIUA – P.Iva: 04283621201 – <a href="mailto:info@feelingfelino.it" class="underline hover:text-[#F28F4B]">info@feelingfelino.it</a>
-                <p class="text-[11px] text-white/50 mt-1">In qualit&agrave; di Affiliato Amazon io ricevo un guadagno dagli acquisti idonei.</p>
+                <p id="nota-affiliazione-amazon" class="text-[11px] text-white/50 mt-1">*In qualit&agrave; di Affiliato Amazon io ricevo un guadagno dagli acquisti idonei.</p>
             </div>
         </div>
     </footer>
