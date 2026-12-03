@@ -37,8 +37,10 @@ const SITE_CONFIG = {
 
     // 5. Link ufficiali Iubenda (se vuoti, apre la modale riepilogativa GDPR)
     iubenda: {
-        privacyPolicyUrl: '',
-        cookiePolicyUrl:  '',
+        siteId:           '4006162',
+        cookiePolicyId:   '29001147',
+        privacyPolicyUrl: 'https://www.iubenda.com/privacy-policy/29001147',
+        cookiePolicyUrl:  'https://www.iubenda.com/privacy-policy/29001147/cookie-policy',
         termsUrl:         ''
     },
 
@@ -235,9 +237,10 @@ const QUIZ_PACKAGES = {
         headerBorder: false,
         shortSummary: 'Un incontro mirato da 60 minuti con relazione scritta per orientarti in autonomia.',
         features: [
-            'Questionario pre-consulenza, invio video e studio del caso',
-            '60 minuti di videoconsulenza personalizzata',
-            'Relazione scritta con indicazioni e link prodotti'
+            'Questionario pre-consulenza e visione dei video di casa e del gatto',
+            'Analisi preliminare del caso',
+            '<strong class="font-semibold">60 minuti</strong> di videoconsulenza online',
+            '<strong class="font-semibold">Relazione scritta personalizzata</strong> con piano pratico e link ai prodotti consigliati'
         ]
     },
     mese1: {
@@ -252,10 +255,12 @@ const QUIZ_PACKAGES = {
         headerBorder: false,
         shortSummary: '60 minuti di consulenza, monitoraggio settimanale per 30 giorni e videochiamata finale.',
         features: [
-            'Questionario, invio video + studio preliminare',
-            '60 minuti di videoconsulenza iniziale',
-            'Monitoraggio settimanale per 30 giorni (3 messaggi)',
-            '1 videochiamata finale di 30 minuti + relazione scritta'
+            'Questionario pre-consulenza e visione dei video di casa e del gatto',
+            'Analisi preliminare del caso',
+            '<strong class="font-semibold">60 minuti</strong> di videoconsulenza iniziale',
+            'Monitoraggio settimanale per <strong class="font-semibold">30 giorni (3 messaggi totali)</strong>',
+            '<strong class="font-semibold">1 videochiamata finale di 30 minuti</strong>',
+            '<strong class="font-semibold">Relazione scritta personalizzata</strong> con piano pratico e link ai prodotti consigliati'
         ]
     },
     mesi2: {
@@ -270,10 +275,12 @@ const QUIZ_PACKAGES = {
         headerBorder: false,
         shortSummary: '90 minuti di consulenza approfondita e 60 giorni di affiancamento settimanale.',
         features: [
-            'Questionario, invio video + studio preliminare',
-            '90 minuti di videoconsulenza iniziale approfondita',
-            'Monitoraggio settimanale per 60 giorni (7 messaggi)',
-            '1 videochiamata finale di 30 minuti + relazione scritta'
+            'Questionario pre-consulenza e visione dei video di casa e del gatto',
+            'Analisi preliminare del caso',
+            '<strong class="font-semibold">90 minuti</strong> di videoconsulenza iniziale',
+            'Monitoraggio settimanale per <strong class="font-semibold">60 giorni (7 messaggi totali)</strong>',
+            '<strong class="font-semibold">1 videochiamata finale di 30 minuti</strong>',
+            '<strong class="font-semibold">Relazione scritta personalizzata</strong> con piano pratico e link ai prodotti consigliati'
         ]
     },
     grandiCambiamenti: {
@@ -288,10 +295,12 @@ const QUIZ_PACKAGES = {
         headerBorder: true,
         shortSummary: 'Affiancamento per 35 giorni con consulenza iniziale, monitoraggio settimanale e chiusura.',
         features: [
-            'Questionario, invio video + studio preliminare',
-            '60 minuti di videoconsulenza iniziale',
-            'Monitoraggio settimanale per 35 giorni (3 messaggi)',
-            '1 videochiamata finale di 30 minuti + relazione scritta'
+            'Questionario pre-consulenza e visione dei video di casa e del gatto',
+            'Analisi preliminare del caso',
+            '<strong class="font-semibold">60 minuti</strong> di videoconsulenza iniziale',
+            'Monitoraggio settimanale per <strong class="font-semibold">35 giorni (3 messaggi totali)</strong>',
+            '<strong class="font-semibold">1 videochiamata finale di 30 minuti</strong>',
+            '<strong class="font-semibold">Relazione scritta personalizzata</strong> con piano pratico e link ai prodotti consigliati'
         ]
     }
 };
@@ -522,11 +531,24 @@ function ensureSharedModals() {
     }
 }
 
-// Pulsante WhatsApp ufficiale flottante (attivo su tutte le pagine tranne Contatti)
+// Pulsante WhatsApp ufficiale flottante (attivo solo su Home e pagine di acquisto)
 function ensureWhatsAppButton() {
     if (!SITE_CONFIG.whatsapp || !SITE_CONFIG.whatsapp.phone) return;
     if (document.body.hasAttribute('data-no-whatsapp')) return;
-    if (/(^|\/)contatti(\.html)?\/?$/i.test(window.location.pathname || '')) return;
+    const rawPath = (window.location.pathname || '/').replace(/\\/g, '/');
+    const cleanPath = rawPath.replace(/\/+$/, '') || '/';
+    const allowedPages = [
+        /^\/$/,
+        /(^|\/)index\.html$/i,
+        /(^|\/)percorsi(\.html)?$/i,
+        /(^|\/)consulenza-singola(\.html)?$/i,
+        /(^|\/)percorso-1-mese(\.html)?$/i,
+        /(^|\/)percorso-2-mesi(\.html)?$/i,
+        /(^|\/)percorso-grandi-cambiamenti(\.html)?$/i,
+        /(^|\/)guide(\.html)?$/i,
+        /(^|\/)gift-card(\.html)?$/i
+    ];
+    if (!allowedPages.some((re) => re.test(cleanPath))) return;
     if (document.getElementById('whatsapp-fab')) {
         document.body.classList.add('has-whatsapp-fab');
         return;
@@ -1045,6 +1067,14 @@ function openCookiePolicy() {
     openLegalModal('Cookie Policy');
 }
 
+function openCookiePreferences() {
+    if (window._iub && window._iub.cs && window._iub.cs.api && typeof window._iub.cs.api.openPreferences === 'function') {
+        window._iub.cs.api.openPreferences();
+        return;
+    }
+    openCookiePolicy();
+}
+
 function openTermsModal() {
     if (SITE_CONFIG.iubenda.termsUrl) {
         window.open(SITE_CONFIG.iubenda.termsUrl, '_blank', 'noopener,noreferrer');
@@ -1238,7 +1268,7 @@ async function handleContactSubmit(e) {
             });
             if (!res.ok) throw new Error('Errore invio');
             titleEl.textContent = 'Messaggio inviato con successo!';
-            descEl.textContent = 'Grazie per avermi scritto. Ti risponderò all’indirizzo indicato entro 24/48 ore lavorative.';
+            descEl.textContent = 'Grazie per avermi scritto. Ti risponderò all’indirizzo indicato il prima possibile.';
             e.target.reset();
         } catch {
             titleEl.textContent = 'Invio non riuscito momentaneamente';
@@ -1253,7 +1283,7 @@ async function handleContactSubmit(e) {
         );
         window.location.href = `mailto:${SITE_CONFIG.email}?subject=${subject}&body=${body}`;
         titleEl.textContent = 'Email pronta per l’invio!';
-        descEl.innerHTML = `Ho preparato il messaggio per <strong>${SITE_CONFIG.email}</strong> nel tuo client di posta. Ti risponderò entro 24/48 ore lavorative.`;
+        descEl.innerHTML = `Ho preparato il messaggio per <strong>${SITE_CONFIG.email}</strong> nel tuo client di posta. Ti risponderò il prima possibile.`;
         e.target.reset();
     }
 

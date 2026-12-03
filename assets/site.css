@@ -425,7 +425,7 @@ section > .max-w-3xl {
     transform: translateY(0);
 }
 
-/* Pulsante ufficiale flottante WhatsApp (tutte le pagine tranne Contatti) + allineamento "Torna su" */
+/* Pulsante ufficiale flottante WhatsApp (Home e pagine di acquisto) + allineamento "Torna su" */
 .whatsapp-fab {
     bottom: calc(1rem + env(safe-area-inset-bottom, 0px));
     right: 1rem;
@@ -458,4 +458,106 @@ body.has-whatsapp-fab #back-to-top {
 }
 .whatsapp-fab:active {
     transform: scale(0.96);
+}
+
+/* Carosello Recensioni (mobile, tablet e desktop) */
+.reviews-carousel-track {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+}
+.reviews-carousel-track::-webkit-scrollbar {
+    display: none;
+}
+
+/* ==========================================================================
+   Iubenda Cookie Banner (tema chiaro coordinato) + Widget in basso a sinistra
+   ========================================================================== */
+html body #iubenda-cs-banner .iubenda-cs-content,
+html body #iubenda-cs-banner .iubenda-cs-rationale {
+    background-color: #FFFFFF !important;
+    color: #232121 !important;
+    border-top: 1px solid rgba(217, 182, 188, 0.75) !important;
+    box-shadow: 0 -8px 32px rgba(38, 12, 9, 0.12) !important;
+}
+
+html body #iubenda-cs-banner .iubenda-cs-rationale {
+    border-top: none !important;
+    box-shadow: none !important;
+}
+
+html body #iubenda-cs-banner .iubenda-cs-title,
+html body #iubenda-cs-banner .iubenda-banner-content,
+html body #iubenda-cs-banner p {
+    color: #232121 !important;
+}
+
+html body #iubenda-cs-banner a,
+html body #iubenda-cs-banner .iubenda-cs-content a {
+    color: #D97736 !important;
+    text-decoration: underline !important;
+}
+
+html body #iubenda-cs-banner .iubenda-cs-close-btn {
+    color: #232121 !important;
+}
+
+html body #iubenda-cs-banner .iubenda-cs-opt-group {
+    background-color: #FFFFFF !important;
+    border-top-color: rgba(217, 182, 188, 0.45) !important;
+}
+
+html body #iubenda-cs-banner .iubenda-cs-accept-btn {
+    background-color: #F28F4B !important;
+    color: #FFFFFF !important;
+    border: 1px solid #F28F4B !important;
+    border-radius: 9999px !important;
+}
+
+html body #iubenda-cs-banner .iubenda-cs-accept-btn:hover {
+    background-color: #E07A35 !important;
+}
+
+html body #iubenda-cs-banner .iubenda-cs-reject-btn {
+    background-color: #232121 !important;
+    color: #FFFFFF !important;
+    border: 1px solid #232121 !important;
+    border-radius: 9999px !important;
+}
+
+html body #iubenda-cs-banner .iubenda-cs-customize-btn {
+    background-color: #FEF7ED !important;
+    color: #232121 !important;
+    border: 1px solid rgba(217, 182, 188, 0.9) !important;
+    border-radius: 9999px !important;
+}
+
+/* Pulsante/logo flottante Iubenda: spostato in basso a sinistra (opposto a WhatsApp) */
+html body .iubenda-tp-btn,
+html body button.iubenda-tp-btn[data-tp-float],
+html body #iubenda-cs-banner .iubenda-tp-btn {
+    left: 1rem !important;
+    right: auto !important;
+    bottom: calc(1rem + env(safe-area-inset-bottom, 0px)) !important;
+    top: auto !important;
+    background-color: #FFFFFF !important;
+    color: #232121 !important;
+    border: 1px solid rgba(217, 182, 188, 0.85) !important;
+    box-shadow: 0 6px 20px rgba(38, 12, 9, 0.12) !important;
+}
+
+@media (min-width: 640px) {
+    html body .iubenda-tp-btn,
+    html body button.iubenda-tp-btn[data-tp-float],
+    html body #iubenda-cs-banner .iubenda-tp-btn {
+        left: 1.25rem !important;
+        bottom: 1.25rem !important;
+    }
+}
+
+html body .iubenda-tp-btn[data-tp-label]::after {
+    left: 100% !important;
+    right: auto !important;
+    margin-left: 8px !important;
+    margin-right: 0 !important;
 }
